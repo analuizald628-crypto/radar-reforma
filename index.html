@@ -192,7 +192,7 @@
   </div>
 
   <!-- ENVIAR -->
-  <div class="card dest" style="background:linear-gradient(180deg,#eef7f5,#fffdf9);border-color:#cfe6e2">
+  <div class="card dest" id="card-envio" style="display:none;background:linear-gradient(180deg,#eef7f5,#fffdf9);border-color:#cfe6e2">
     <p class="kicker">📧 Enviar pro time</p>
     <h2 class="sec">Seus destinatários</h2>
     <p class="muted" style="font-size:13.5px;margin-top:0">Cadastre os e-mails dos colegas (ficam salvos só no seu navegador). O botão “Abrir no e-mail” já preenche os destinatários.</p>
@@ -408,32 +408,27 @@ function link(){ return SHARE_URL || window.location.href.split('#')[0]; }
 function assunto(){ return `Café com Reforma ☕ #${String(ed.numero).padStart(3,'0')} — ${ed.data.split('-').reverse().join('/')}`; }
 function emailHTML(){
   const l=link();
-  const bullets=ed.tldr.map(i=>`<li style="margin:4px 0">${i.t}</li>`).join('');
-  const nots=ed.noticias.slice(0,3).map(n=>`<li style="margin:6px 0"><b>${n.data} — ${n.titulo}.</b> <span style="color:#555">${n.resumo}</span></li>`).join('');
-  const topEsp=ed.esperto[0]?`<p style="margin:14px 0 4px"><b>🚨 Fique esperto (${ed.esperto[0].quando}):</b> ${ed.esperto[0].texto}</p>`:'';
   return `
-<div style="font-family:Arial,Helvetica,sans-serif;color:#2b2621;max-width:620px">
-  <div style="font-size:22px"><b>☕ Café com Reforma</b></div>
-  <div style="color:#6f6657;font-size:13px;margin-bottom:12px">Edição #${String(ed.numero).padStart(3,'0')} · ${ed.dataLabel}</div>
-  <p style="font-size:16px;margin:0 0 10px"><b>${ed.destaque}</b></p>
-  <p style="margin:0 0 4px"><b>⏱️ Em 10 segundos</b></p>
-  <ul style="margin:0 0 6px;padding-left:20px">${bullets}</ul>
-  <p style="margin:14px 0 4px"><b>📰 No radar</b></p>
-  <ul style="margin:0;padding-left:20px">${nots}</ul>
-  ${topEsp}
-  <p style="margin:18px 0">
-    <a href="${l}" style="background:#0f766e;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold">👉 Abrir o radar completo (mudanças-chave, prazos e simulador)</a>
-  </p>
-  <p style="color:#8a8275;font-size:12px">Boletim interno · conteúdo informativo, não substitui orientação técnica formal.</p>
+<div style="font-family:Arial,Helvetica,sans-serif;background:#f1ede6;padding:24px">
+  <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e7ded0">
+    <div style="background:#0f766e;background:linear-gradient(120deg,#0f766e,#115e59);padding:22px 24px;color:#ffffff">
+      <div style="font-size:24px;font-weight:bold">☕ Café com Reforma</div>
+      <div style="font-size:13px;opacity:.9;margin-top:2px">Radar diário da Reforma Tributária</div>
+    </div>
+    <div style="padding:26px 24px;text-align:center">
+      <div style="display:inline-block;background:#d7ecea;color:#0f766e;font-size:12px;font-weight:bold;padding:4px 12px;border-radius:999px">Edição #${String(ed.numero).padStart(3,'0')} · ${ed.data.split('-').reverse().join('/')}</div>
+      <p style="font-size:18px;color:#2b2621;margin:16px 0 8px;font-weight:bold">A edição de hoje já está no ar ☀️</p>
+      <p style="font-size:14.5px;color:#555555;margin:0 auto 24px;max-width:440px">${ed.destaque}</p>
+      <a href="${l}" style="display:inline-block;background:#0f766e;color:#ffffff;font-size:16px;font-weight:bold;padding:14px 32px;border-radius:12px;text-decoration:none">👉 Abrir o Radar de hoje</a>
+      <p style="font-size:12px;color:#8a8275;margin:24px 0 0">Notícias, mudanças-chave e prazos — tudo no site, sempre atualizado.</p>
+    </div>
+  </div>
 </div>`.trim();
 }
 function emailTexto(){
   const l=link();
   const strip=s=>s.replace(/<[^>]+>/g,'');
-  const bullets=ed.tldr.map(i=>"• "+strip(i.t)).join('\n');
-  const nots=ed.noticias.slice(0,3).map(n=>`• ${n.data} — ${n.titulo}. ${n.resumo}`).join('\n');
-  const esp=ed.esperto[0]?`\n\n🚨 Fique esperto (${ed.esperto[0].quando}): ${strip(ed.esperto[0].texto)}`:'';
-  return `☕ Café com Reforma — Edição #${String(ed.numero).padStart(3,'0')} · ${ed.dataLabel}\n\n${strip(ed.destaque)}\n\n⏱️ Em 10 segundos\n${bullets}\n\n📰 No radar\n${nots}${esp}\n\n👉 Abrir o radar completo:\n${l}\n\nBoletim interno · conteúdo informativo.`;
+  return `☕ Café com Reforma — Edição #${String(ed.numero).padStart(3,'0')} · ${ed.dataLabel}\n\nA edição de hoje já está no ar.\n${strip(ed.destaque)}\n\n👉 Abrir o Radar de hoje:\n${l}\n\nNotícias, mudanças-chave e prazos — tudo no site, sempre atualizado.`;
 }
 function updateMailto(){
   $('btn-mailto').href = `mailto:${encodeURIComponent(dests.join(','))}?subject=${encodeURIComponent(assunto())}&body=${encodeURIComponent(emailTexto())}`;
@@ -449,6 +444,8 @@ $('btn-copy').onclick=async()=>{
   }
 };
 renderDest(); updateMailto();
+/* painel de envio aparece só no link de admin (com #envio ou ?envio); colegas não veem */
+(function(){ var f=(location.search+location.hash).toLowerCase(); if(f.indexOf('envio')>-1||f.indexOf('admin')>-1){ var c=document.getElementById('card-envio'); if(c) c.style.display=''; } })();
 
 /* arquivo */
 const ant=EDICOES.slice(1);
