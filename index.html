@@ -149,6 +149,12 @@
   .simtabs{display:flex;gap:8px;margin:12px 0 2px}
   .stab{font-size:13px;font-weight:600;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
   .stab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+  .mkt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .mkt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+  .mkt .r{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .mkt .vv{font-family:var(--serif);font-size:23px;font-weight:600;color:var(--brown);margin-top:5px}
+  .mkt .o{font-size:11px;color:var(--muted);margin-top:3px}
+  @media(max-width:640px){.mkt-grid{grid-template-columns:1fr 1fr}}
 
   /* fontes */
   .fontes a{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
@@ -350,6 +356,38 @@
   </div>
 </section>
 
+<!-- ===== TERMÔMETRO DO MERCADO (opcional) ===== -->
+<section class="band band-cream" id="band-mercado" style="display:none">
+  <div class="inner">
+    <div class="card reveal">
+      <div class="section-head">
+        <svg class="emb" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="6" fill="#ecdcc7"/><g fill="#7a5234"><rect x="13" y="26" width="5" height="10" rx="1.5"/><rect x="21" y="20" width="5" height="16" rx="1.5"/><rect x="29" y="14" width="5" height="22" rx="1.5"/></g><path d="M12 24 L22 18 L30 12 L38 10" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div><p class="kicker" style="margin:0"><span class="ic" data-ic="num"></span>Termômetro do mercado</p><h2 class="sec" id="mercado-sub" style="margin:2px 0 0">Indicadores do dia</h2></div>
+      </div>
+      <div class="mkt-grid" id="mercado-grid"></div>
+      <div id="mercado-fonte" style="margin-top:12px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CURIOSIDADE + DICA (opcional) ===== -->
+<section class="band band-sand" id="band-extra" style="display:none">
+  <div class="inner">
+    <div class="duo">
+      <div class="card gloss reveal" id="card-curio" style="display:none">
+        <p class="kicker k-brown"><span class="ic" data-ic="book"></span>Curiosidade</p>
+        <div class="term" id="curio-tit"></div>
+        <div class="def" id="curio-txt"></div>
+      </div>
+      <div class="card gloss reveal" id="card-dica" style="display:none;background:linear-gradient(180deg,#e3ecf6,#fffdf9)">
+        <p class="kicker"><span class="ic" data-ic="key"></span>Dica do dia</p>
+        <div class="term" id="dica-tit"></div>
+        <div class="def" id="dica-txt"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== FONTES ===== -->
 <section class="band band-sand">
   <div class="inner">
@@ -507,7 +545,11 @@ const EDICOES = [
   num: { val:"~11,3%", leg:"é a estimativa de alíquota de referência da CBS calculada pelo <b>TCU</b> para 2027. O número final sai no Senado até 15/12.",
     fonte:"https://investnews.com.br/?p=889785" },
   gloss: { termo:"DeRE — Declaração de Regimes Específicos",
-    def:"Obrigação acessória do IBS/CBS em que a empresa declara os regimes tributários específicos a que está sujeita. O Comitê Gestor prorrogou parte dos prazos para dar tempo de adequação." }
+    def:"Obrigação acessória do IBS/CBS em que a empresa declara os regimes tributários específicos a que está sujeita. O Comitê Gestor prorrogou parte dos prazos para dar tempo de adequação." },
+  curiosidade: { titulo:"O Brasil foi um dos últimos a adotar o IVA",
+    texto:"Mais de 170 países já usam o IVA (imposto sobre valor agregado), modelo que a França inaugurou nos anos 1950. Até a reforma, o Brasil tributava o consumo com 5 tributos e regras diferentes na União, em 26 estados, no DF e em mais de 5.500 municípios — um dos sistemas mais complexos do mundo." },
+  dica: { titulo:"Confira os campos de IBS/CBS na nota já em 2026",
+    texto:"Mesmo sem recolher nada este ano, vale checar se as notas estão trazendo certinho os novos campos (CST e cClassTrib do IBS/CBS). Acertar o preenchimento agora evita retrabalho — e a multa por erro passa a valer em 2027." }
 }
 ];
 
@@ -640,6 +682,22 @@ $('gloss-termo').textContent = ed.gloss.termo; $('gloss-def').textContent = ed.g
   ed.mudancas.forEach(m=>add(m.titulo, m.fonte));
   if(ed.num&&ed.num.fonte) add('Número do dia: '+ed.num.val+' (alíquota estimada da CBS)', ed.num.fonte);
   if(!list.children.length) list.innerHTML='<p class="muted" style="font-size:13.5px;margin:0">Sem links nesta edição.</p>';
+})();
+
+/* termômetro do mercado (opcional) */
+if(ed.mercado && ed.mercado.itens && ed.mercado.itens.length){
+  $('band-mercado').style.display='';
+  if(ed.mercado.data) $('mercado-sub').textContent='Indicadores · '+ed.mercado.data;
+  const g=$('mercado-grid');
+  ed.mercado.itens.forEach(it=>{ const d=document.createElement('div'); d.className='mkt';
+    d.innerHTML=`<div class="r">${it.rotulo}</div><div class="vv">${it.valor}</div>${it.obs?`<div class="o">${it.obs}</div>`:''}`; g.appendChild(d); });
+  if(ed.mercado.fonte) $('mercado-fonte').innerHTML=`<a class="src" href="${ed.mercado.fonte}" target="_blank" rel="noopener">🔗 ver a fonte</a>`;
+}
+/* curiosidade + dica (opcional) */
+(function(){ let any=false;
+  if(ed.curiosidade){ any=true; $('card-curio').style.display=''; $('curio-tit').textContent=ed.curiosidade.titulo; $('curio-txt').innerHTML=ed.curiosidade.texto; }
+  if(ed.dica){ any=true; $('card-dica').style.display=''; $('dica-tit').textContent=ed.dica.titulo; $('dica-txt').innerHTML=ed.dica.texto; }
+  if(any) $('band-extra').style.display='';
 })();
 
 /* simulador (2026 teste / 2027 estimado) */
