@@ -171,6 +171,8 @@
   footer{background:var(--brown-d);color:#f3e9da;padding:26px 20px;text-align:center}
   footer .fmark{font-family:var(--serif);font-size:18px;color:#fff}
   footer p{margin:6px 0 0;font-size:12px;opacity:.85}
+  .divider{display:flex;align-items:center;justify-content:center;padding:16px 20px 2px;max-width:var(--maxw);margin:0 auto}
+  .divider svg{width:180px;height:22px;opacity:.8}
 
   @media (max-width:640px){
     .hero .inner{grid-template-columns:1fr} .hero-art{display:none}
@@ -248,6 +250,8 @@
   </div>
 </header>
 
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 160 20"><line x1="6" y1="10" x2="58" y2="10" stroke="#d8c7ad" stroke-width="1.4"/><line x1="102" y1="10" x2="154" y2="10" stroke="#d8c7ad" stroke-width="1.4"/><g><ellipse cx="68" cy="10" rx="6" ry="4" fill="#7a5234"/><path d="M64 8 Q68 10 72 12" fill="none" stroke="#f6f0e6" stroke-width="1.3"/></g><g><ellipse cx="80" cy="10" rx="6" ry="4" fill="#5c3d26"/><path d="M76 8 Q80 10 84 12" fill="none" stroke="#f6f0e6" stroke-width="1.3"/></g><g><ellipse cx="92" cy="10" rx="6" ry="4" fill="#7a5234"/><path d="M88 8 Q92 10 96 12" fill="none" stroke="#f6f0e6" stroke-width="1.3"/></g></svg></div>
+
 <!-- ===== DESTAQUE + 10s ===== -->
 <section class="band band-cream">
   <div class="inner">
@@ -293,7 +297,10 @@
 <section class="band band-cream">
   <div class="inner">
     <div class="card reveal">
-      <p class="kicker"><span class="ic" data-ic="news"></span>No radar — o que rolou e o que vem aí</p>
+      <div class="section-head">
+        <svg class="emb" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#dde7f3"/><path d="M24 24 L41 20 A17 17 0 0 0 26 7 Z" fill="#1d4e89" opacity=".22"/><g fill="none" stroke="#1d4e89" stroke-width="2"><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="12"/></g><circle cx="33" cy="15" r="2.6" fill="#7a5234"/></svg>
+        <div><p class="kicker" style="margin:0"><span class="ic" data-ic="news"></span>No radar</p><h2 class="sec" style="margin:2px 0 0">O que rolou e o que vem aí</h2></div>
+      </div>
       <div class="filters" id="filters">
         <button class="fbtn on" data-f="tudo">Tudo</button>
         <button class="fbtn" data-f="aconteceu">✅ Aconteceu</button>
@@ -303,7 +310,10 @@
     </div>
 
     <div class="card reveal">
-      <p class="kicker k-brown"><span class="ic" data-ic="key"></span>Mudanças-chave — os pontos que importam</p>
+      <div class="section-head">
+        <svg class="emb" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="8" width="23" height="30" rx="3" fill="#fff" stroke="#7a5234" stroke-width="2.2"/><line x1="12" y1="16" x2="25" y2="16" stroke="#c9b79a" stroke-width="2.4" stroke-linecap="round"/><line x1="12" y1="22" x2="25" y2="22" stroke="#c9b79a" stroke-width="2.4" stroke-linecap="round"/><g fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linecap="round"><circle cx="31" cy="33" r="5"/><path d="M35 33 h8 M42 33 v4 M39 33 v3"/></g></svg>
+        <div><p class="kicker k-brown" style="margin:0"><span class="ic" data-ic="key"></span>Mudanças-chave</p><h2 class="sec" style="margin:2px 0 0">Os pontos que importam</h2></div>
+      </div>
       <div id="mudancas"></div>
     </div>
   </div>
@@ -313,7 +323,10 @@
 <section class="band band-sand">
   <div class="inner">
     <div class="card esperto reveal" style="background:linear-gradient(180deg,#f7ded8,#fffdf9);border-color:#eccabf">
-      <p class="kicker k-red"><span class="ic" data-ic="bell"></span>Fique esperto — prazos e alertas</p>
+      <div class="section-head">
+        <svg class="emb" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="27" r="14" fill="#f7ded8" stroke="#b23a2c" stroke-width="2.4"/><path d="M24 27 V19 M24 27 l6 4" fill="none" stroke="#b23a2c" stroke-width="2.4" stroke-linecap="round"/><path d="M11 11 l5 4 M37 11 l-5 4" stroke="#b23a2c" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div><p class="kicker k-red" style="margin:0"><span class="ic" data-ic="bell"></span>Fique esperto</p><h2 class="sec" style="margin:2px 0 0">Prazos e alertas</h2></div>
+      </div>
       <div id="esperto"></div>
     </div>
   </div>
@@ -336,8 +349,10 @@
 
     <!-- SIMULADOR -->
     <div class="card sim reveal">
-      <p class="kicker"><span class="ic" data-ic="calc"></span>Simulador rápido</p>
-      <h2 class="sec">IBS e CBS numa nota em 2026 (fase de teste)</h2>
+      <div class="section-head">
+        <svg class="emb" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 6 h22 v37 l-3.7 -3 -3.7 3 -3.6 -3 -3.7 3 -3.6 -3 -3.7 3 Z" fill="#fff" stroke="#1d4e89" stroke-width="2.2"/><line x1="18" y1="16" x2="30" y2="16" stroke="#c9d6e6" stroke-width="2.4" stroke-linecap="round"/><line x1="18" y1="23" x2="30" y2="23" stroke="#c9d6e6" stroke-width="2.4" stroke-linecap="round"/><text x="24" y="37" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#7a5234">R$</text></svg>
+        <div><p class="kicker" style="margin:0"><span class="ic" data-ic="calc"></span>Simulador rápido</p><h2 class="sec" style="margin:2px 0 0">IBS e CBS numa nota em 2026 (fase de teste)</h2></div>
+      </div>
       <label for="sim-in">Valor da operação (R$)</label>
       <input id="sim-in" type="number" inputmode="decimal" value="1000">
       <div class="simout">
@@ -354,8 +369,10 @@
 <section class="band band-sand">
   <div class="inner">
     <div class="card fontes reveal">
-      <p class="kicker k-brown"><span class="ic" data-ic="link"></span>Fontes — links diretos</p>
-      <h2 class="sec" style="margin-bottom:10px">De onde vieram as informações</h2>
+      <div class="section-head">
+        <svg class="emb" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16" fill="#ecdcc7"/><g fill="none" stroke="#7a5234" stroke-width="1.8"><circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="7" ry="16"/><line x1="8" y1="24" x2="40" y2="24"/><line x1="12" y1="15" x2="36" y2="15"/><line x1="12" y1="33" x2="36" y2="33"/></g></svg>
+        <div><p class="kicker k-brown" style="margin:0"><span class="ic" data-ic="link"></span>Fontes — links diretos</p><h2 class="sec" style="margin:2px 0 0">De onde vieram as informações</h2></div>
+      </div>
       <div id="fontes-list"></div>
     </div>
   </div>
