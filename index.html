@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Café com Reforma ☕</title>
+<style>
+  :root{
+    --bg:#f7f3ec; --card:#fffdf9; --ink:#2b2621; --muted:#6f6657;
+    --line:#e7ded0; --brand:#0f766e; --brand-soft:#d7ecea;
+    --amber:#b45309; --amber-soft:#fbe9d4; --green:#15803d; --green-soft:#dcf0df;
+    --red:#b91c1c; --red-soft:#f8dcdc; --blue:#1d4ed8; --blue-soft:#dde6fb;
+    --shadow:0 1px 2px rgba(43,38,33,.06),0 8px 24px rgba(43,38,33,.06);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:720px; margin:0 auto; padding:20px 18px 64px}
+  .top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+  .brand{display:flex; align-items:center; gap:10px}
+  .logo{font-size:30px; line-height:1}
+  .brand h1{font-size:20px; margin:0; letter-spacing:-.3px}
+  .brand p{margin:2px 0 0; font-size:12.5px; color:var(--muted)}
+  .meta{font-size:12.5px; color:var(--muted); text-align:right}
+  .meta b{color:var(--ink)}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin:16px 0}
+  .kicker{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--brand); margin:0 0 10px}
+  h2.sec{font-size:19px; margin:0 0 6px; letter-spacing:-.3px}
+  .lead{font-size:15.5px}
+  .muted{color:var(--muted)}
+  /* countdown */
+  .count{display:flex; align-items:center; gap:18px; background:linear-gradient(120deg,#0f766e,#115e59); color:#fff; border:0}
+  .count .big{font-size:52px; font-weight:800; line-height:1; letter-spacing:-1px}
+  .count .lbl{font-size:14px; opacity:.95}
+  .count .lbl b{font-weight:700}
+  /* destaque */
+  .destaque{background:linear-gradient(180deg,var(--amber-soft),#fff7ee); border-color:#f3dcc0}
+  .destaque .txt{font-size:17px; font-weight:600}
+  /* tldr */
+  .tldr{background:linear-gradient(180deg,var(--brand-soft),#eef7f5); border-color:#cfe6e2}
+  .tldr ul{margin:0; padding:0; list-style:none}
+  .tldr li{display:flex; gap:10px; align-items:flex-start; padding:7px 0; font-size:14.5px}
+  .tldr li span.dot{flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:15px; box-shadow:var(--shadow)}
+  /* noticias */
+  .noticia{border-left:3px solid var(--line); padding:4px 0 14px 14px; margin-left:2px; position:relative}
+  .noticia:last-child{padding-bottom:0}
+  .noticia .head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:3px}
+  .tag{font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; padding:2px 8px; border-radius:999px}
+  .tag.ac{background:var(--green-soft); color:var(--green)} .tag.vem{background:var(--blue-soft); color:var(--blue)}
+  .noticia .dt{font-size:12px; color:var(--muted); font-weight:600}
+  .noticia h3{font-size:15.5px; margin:2px 0 4px}
+  .noticia p{font-size:14px; margin:0; color:#4a4238}
+  a.src{color:var(--brand); font-size:12.5px; text-decoration:none; border-bottom:1px solid var(--brand-soft)}
+  a.src:hover{border-color:var(--brand)}
+  /* mudancas */
+  .mud{border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-top:12px; background:#fff}
+  .mud .st{display:inline-block; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; padding:2px 9px; border-radius:999px; margin-bottom:7px}
+  .st.vale{background:var(--green-soft); color:var(--green)} .st.vem{background:var(--blue-soft); color:var(--blue)} .st.def{background:var(--amber-soft); color:var(--amber)}
+  .mud h3{font-size:16px; margin:0 0 7px}
+  .mud h3 .quando{font-size:12.5px; color:var(--muted); font-weight:600}
+  .mud ul{margin:0; padding-left:18px}
+  .mud li{font-size:14px; margin:4px 0}
+  .mud .aten{margin-top:9px; font-size:13.5px; background:#fdf6ec; border-radius:10px; padding:9px 11px; border-left:3px solid var(--amber)}
+  .mud .aten b{color:var(--amber)}
+  /* fique esperto */
+  .esperto .row{display:flex; gap:12px; align-items:flex-start; padding:11px 0; border-bottom:1px solid var(--line)}
+  .esperto .row:last-child{border-bottom:0}
+  .esperto .when{flex:0 0 auto; width:92px; font-weight:800; font-size:13.5px}
+  .esperto .when.alto{color:var(--red)} .esperto .when.medio{color:var(--amber)}
+  .esperto .what{font-size:14px}
+  /* num */
+  .num{display:flex; align-items:center; gap:16px; background:linear-gradient(180deg,var(--amber-soft),#fff5ea); border-color:#f3dcc0}
+  .num .val{font-size:40px; font-weight:800; letter-spacing:-1px; color:var(--amber)}
+  .num .leg{font-size:14.5px}
+  /* gloss */
+  .gloss .term{font-weight:800; font-size:16px} .gloss .def{font-size:14.5px; margin-top:3px}
+  /* sim */
+  .sim label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
+  .sim input[type=number]{width:100%; font-size:17px; padding:11px 13px; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--ink)}
+  .sim input:focus{outline:2px solid var(--brand-soft); border-color:var(--brand)}
+  .simout{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px}
+  .simout .box{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center}
+  .simout .box .t{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
+  .simout .box .v{font-size:19px; font-weight:800; margin-top:3px}
+  .simout .cbs .v{color:var(--brand)} .simout .ibs .v{color:var(--amber)} .simout .tot .v{color:var(--ink)}
+  .note{font-size:12.5px; color:var(--muted); margin-top:10px; background:#faf5ec; border-radius:10px; padding:9px 11px}
+  /* destinatarios */
+  .dest .inrow{display:flex; gap:8px; margin:10px 0}
+  .dest input[type=email]{flex:1; font-size:14.5px; padding:11px 13px; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--ink)}
+  .dest input:focus{outline:2px solid var(--brand-soft); border-color:var(--brand)}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
+  .chip{display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 10px 6px 12px; font-size:13.5px}
+  .chip button{border:0; background:#eee8dd; width:18px; height:18px; border-radius:50%; cursor:pointer; font-size:12px; line-height:1; color:var(--muted)}
+  .chip button:hover{background:var(--red-soft); color:var(--red)}
+  .empty{font-size:13px; color:var(--muted); margin-top:4px}
+  /* btns */
+  .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; justify-content:center}
+  .btn{appearance:none; border:0; cursor:pointer; font-size:14.5px; font-weight:600; padding:13px 18px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:8px}
+  .btn.primary{background:var(--brand); color:#fff} .btn.primary:hover{background:#0b5e57}
+  .btn.ghost{background:#fff; color:var(--brand); border:1px solid var(--brand-soft)} .btn.ghost:hover{border-color:var(--brand)}
+  .btn.sm{padding:11px 14px; font-size:14px}
+  .copied{font-size:13px; color:var(--green); font-weight:600; margin-top:10px; text-align:center; display:none}
+  .copied.show{display:block}
+  /* arquivo */
+  .arch a{display:block; padding:9px 0; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:14px}
+  .arch a:last-child{border-bottom:0}
+  .arch a:hover{color:var(--brand)} .arch .dt{color:var(--muted); font-size:12.5px}
+  footer{text-align:center; font-size:12px; color:var(--muted); margin-top:30px; line-height:1.7}
+  @media (max-width:560px){ .simout{grid-template-columns:1fr} .count .big{font-size:42px} .esperto .when{width:78px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <div class="logo">☕</div>
+      <div>
+        <h1>Café com Reforma</h1>
+        <p>seu radar diário da reforma tributária — em tempo real, sem juridiquês</p>
+      </div>
+    </div>
+    <div class="meta">
+      <div>Edição <b id="m-num"></b></div>
+      <div id="m-data"></div>
+    </div>
+  </div>
+
+  <!-- CONTAGEM REGRESSIVA -->
+  <div class="card count">
+    <div class="big" id="cd-num">—</div>
+    <div class="lbl" id="cd-lbl">calculando...</div>
+  </div>
+
+  <!-- DESTAQUE -->
+  <div class="card destaque">
+    <p class="kicker">🗞️ Destaque do dia</p>
+    <div class="txt" id="destaque"></div>
+  </div>
+
+  <!-- EM 10 SEGUNDOS -->
+  <div class="card tldr">
+    <p class="kicker">⏱️ Em 10 segundos</p>
+    <ul id="tldr"></ul>
+  </div>
+
+  <!-- NO RADAR (noticias) -->
+  <div class="card">
+    <p class="kicker">📰 No radar — o que rolou e o que vem aí</p>
+    <div id="noticias"></div>
+  </div>
+
+  <!-- MUDANCAS-CHAVE -->
+  <div class="card">
+    <p class="kicker">🔑 Mudanças-chave — os pontos que importam</p>
+    <div id="mudancas"></div>
+  </div>
+
+  <!-- FIQUE ESPERTO -->
+  <div class="card esperto" style="background:linear-gradient(180deg,#fdeeee,#fffdf9);border-color:#f0cccc">
+    <p class="kicker" style="color:var(--red)">🚨 Fique esperto — prazos e alertas</p>
+    <div id="esperto"></div>
+  </div>
+
+  <!-- NUMERO DO DIA -->
+  <div class="card num">
+    <div class="val" id="num-val"></div>
+    <div class="leg"><p class="kicker" style="margin-bottom:4px">🔢 Número do dia</p><span id="num-leg"></span></div>
+  </div>
+
+  <!-- PALAVRA DO DIA -->
+  <div class="card gloss" style="background:linear-gradient(180deg,#f3eee4,#fffdf9);border-color:#e7ded0">
+    <p class="kicker">🔤 Palavra do dia</p>
+    <div class="term" id="gloss-termo"></div>
+    <div class="def" id="gloss-def"></div>
+  </div>
+
+  <!-- SIMULADOR -->
+  <div class="card sim">
+    <p class="kicker">🧮 Simulador rápido</p>
+    <h2 class="sec">IBS e CBS numa nota em 2026 (fase de teste)</h2>
+    <label for="sim-in">Valor da operação (R$)</label>
+    <input id="sim-in" type="number" inputmode="decimal" value="1000">
+    <div class="simout">
+      <div class="box cbs"><div class="t">CBS · 0,9%</div><div class="v" id="o-cbs">R$ 9,00</div></div>
+      <div class="box ibs"><div class="t">IBS · 0,1%</div><div class="v" id="o-ibs">R$ 1,00</div></div>
+      <div class="box tot"><div class="t">Destaque total</div><div class="v" id="o-tot">R$ 10,00</div></div>
+    </div>
+    <div class="note">💡 Em 2026 é só <b>destaque</b> na nota (sem recolher). A cobrança de verdade da CBS começa em <b>1º/01/2027</b>.</div>
+  </div>
+
+  <!-- ENVIAR -->
+  <div class="card dest" style="background:linear-gradient(180deg,#eef7f5,#fffdf9);border-color:#cfe6e2">
+    <p class="kicker">📧 Enviar pro time</p>
+    <h2 class="sec">Seus destinatários</h2>
+    <p class="muted" style="font-size:13.5px;margin-top:0">Cadastre os e-mails dos colegas (ficam salvos só no seu navegador). O botão “Abrir no e-mail” já preenche os destinatários.</p>
+    <div class="inrow">
+      <input id="dest-in" type="email" placeholder="colega@empresa.com" />
+      <button class="btn primary sm" id="dest-add">+ Adicionar</button>
+    </div>
+    <div class="chips" id="dest-chips"></div>
+    <div class="empty" id="dest-empty">Nenhum destinatário ainda. Adicione acima.</div>
+
+    <div class="actions">
+      <button class="btn primary" id="btn-copy">📋 Copiar e-mail de hoje</button>
+      <a class="btn ghost" id="btn-mailto" href="#">✉️ Abrir no meu e-mail</a>
+    </div>
+    <div class="copied" id="copied">✅ Copiado! Cole no corpo do e-mail e envie.</div>
+  </div>
+
+  <!-- ARQUIVO -->
+  <div class="card arch">
+    <p class="kicker">🗂️ Edições anteriores</p>
+    <div id="arch-list"></div>
+    <p class="muted empty" id="arch-empty" style="margin:6px 0 0">As edições dos próximos dias aparecem aqui automaticamente.</p>
+  </div>
+
+  <footer>
+    <div><b>Café com Reforma ☕</b> — boletim interno, feito pra todo mundo entender.</div>
+    <div>Conteúdo informativo e educativo; não substitui orientação técnica formal.</div>
+  </footer>
+</div>
+
+<script>
+/* ===========================================================
+   DADOS DAS EDIÇÕES — a mais nova fica SEMPRE no topo.
+   Para adicionar um novo dia, insira um objeto logo depois
+   do marcador abaixo (mesmo formato). Campos:
+   { numero, data:"AAAA-MM-DD", dataLabel, destaque,
+     tldr:[{e,t}], noticias:[{data,tag:"aconteceu|vem",titulo,resumo,fonte}],
+     mudancas:[{status:"vale|vem|def", quando, titulo, pontos:[], aten}],
+     esperto:[{quando, nivel:"alto|medio", texto}],
+     num:{val,leg}, gloss:{termo,def} }
+=========================================================== */
+const SHARE_URL = ""; // vazio = usa o próprio endereço onde o site estiver hospedado
+const DATA_CBS = "2027-01-01T00:00:00-03:00"; // virada da cobrança da CBS
+const EDICOES = [
+/*__NOVA_EDICAO_AQUI__*/
+{
+  numero: 2,
+  data: "2026-12-03",
+  dataLabel: "quarta-feira, 3 de dezembro de 2026",
+  destaque: "Conta regressiva ligada: faltam poucas semanas para a <b>CBS</b> começar a valer de verdade (jan/2027) — e a alíquota deve ser fechada pelo Senado até <b>15/12</b>. E ontem (2/12) saiu o <b>Decreto 13.194/26</b>, ajustando o regulamento da CBS.",
+  tldr: [
+    {e:"⏳", t:"A <b>CBS</b> passa a ser cobrada em <b>1º/01/2027</b> — a Receita confirmou que <b>não</b> haverá adiamento."},
+    {e:"🗳️", t:"O <b>Senado</b> tem até <b>15/12</b> para fixar a alíquota da CBS de 2027 (estimativa do TCU: ~11,3%)."},
+    {e:"🧾", t:"2026 segue sendo fase de teste: a nota destaca IBS/CBS e a <b>multa só começa em 2027</b>."}
+  ],
+  noticias: [
+    {data:"02/12", tag:"aconteceu", titulo:"Novo decreto já em vigor altera o regulamento da CBS",
+     resumo:"O Decreto 13.194/2026 (edição extra do DOU de 2/12) mudou vários pontos do regulamento da CBS — vale desde a publicação, com algumas regras de importação só a partir de 2027.",
+     fonte:"https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13194.htm"},
+    {data:"11/11", tag:"aconteceu", titulo:"Receita confirma: CBS começa em 1º/01/2027, sem adiamento",
+     resumo:"Mesmo após o setor industrial pedir para esticar a fase de testes até dez/2027, a Receita Federal descartou adiar e manteve a estreia da CBS (no lugar de PIS/Cofins) para janeiro de 2027.",
+     fonte:"https://investnews.com.br/economia/receita-mantem-reforma-tributaria-em-2027/"},
+    {data:"10/11", tag:"aconteceu", titulo:"Comitê Gestor ajusta Regulamento do IBS e adia a DeRE em 1 mês",
+     resumo:"Reunido em Joinville (SC), o CG-IBS aprovou ajustes na 2ª versão do Regulamento do IBS e prorrogou a DeRE (Declaração de Regimes Específicos) — a 2ª fase foi para 15/12/2026, a 3ª mantida em 1º/01/2027.",
+     fonte:"https://www.coad.com.br/home/noticias-detalhe/140810/comite-gestor-altera-o-regulamento-do-ibs-e-prorroga-a-dere-por-um-mes"},
+    {data:"26/11", tag:"aconteceu", titulo:"Governo lança guia das regras que passam a valer em 2027",
+     resumo:"A Secom divulgou um guia rápido orientando empresas e cidadãos sobre o que muda a partir de janeiro de 2027.",
+     fonte:"https://agenciagov.ebc.com.br/noticias/202611/reforma-tributaria-entenda-as-regras-que-passam-a-valer-a-partir-de-2027-1"},
+    {data:"até 15/12", tag:"vem", titulo:"Senado deve fixar a alíquota de referência da CBS",
+     resumo:"O Senado tem até 15 de dezembro para votar a resolução que define a alíquota da CBS de 2027. O TCU calculou algo em torno de 11,3% como referência; o número final é o que vale.",
+     fonte:"https://jornalcontabil.com.br/noticia/aliquota-reforma-tributaria-indefinicao-15-dezembro/"}
+  ],
+  mudancas: [
+    {status:"vale", quando:"desde 2/12/2026", titulo:"Decreto 13.194/2026 — ajustes no regulamento da CBS",
+     pontos:[
+       "Brindes e doações ganham definição: brinde é item gratuito com fim promocional; na doação, o destaque da CBS não tira do doador a condição de consumidor final nem gera crédito para quem recebe.",
+       "Pagamento antecipado e data do fornecimento: prazo de 5 dias para registrar o débito e a data de previsão de entrega na nota passa a valer como data do fornecimento (salvo prova em contrário, limite de 90 dias).",
+       "Créditos: ficam mantidos os créditos de etapas anteriores e em operações com alíquota zero, salvo regra em contrário.",
+       "Correção de erros (novo art. 61-A): cria regra para substituir documento fiscal emitido com erro.",
+       "Simples/ressarcimento: dá para cancelar pedido de ressarcimento; quem é do Simples não pode sair do regime regular se recebeu ressarcimento no ano atual ou anterior.",
+       "Fundos e setores específicos: ajustes para FII/Fiagro, serviços financeiros, seguros, fidelização (pontos onerosos e não onerosos), combustíveis, produtor rural, imobiliário/construção e Zona Franca de Manaus."
+     ],
+     aten:"A maior parte vale desde 2/12/2026; as mudanças sobre suspensão da CBS na importação de bens (arts. 528–536) só produzem efeito em 1º/01/2027."},
+    {status:"vale", quando:"2026", titulo:"Nota fiscal já mostra IBS e CBS (fase de teste)",
+     pontos:[
+       "Documentos fiscais destacam CBS 0,9% e IBS 0,1% só para calibrar — sem recolhimento.",
+       "O destaque virou obrigatório ao longo de 2026 (a partir de agosto, para quem é obrigado).",
+       "Segundo a Receita, quase 9 de cada 10 notas de empresas obrigadas já trazem a CBS."
+     ],
+     aten:"As multas pelo não preenchimento só começam em 2027 — mas é agora que o sistema se ajusta pra não errar lá na frente."},
+    {status:"vale", quando:"2026", titulo:"Base legal e regulamentos já publicados",
+     pontos:[
+       "CBS regulamentada pelo Decreto 12.955/2026; IBS pela Resolução CG-IBS nº 6/2026 (abr/2026).",
+       "LC 214/2025 (lei geral) e LC 227/2026 (cria o Comitê Gestor do IBS) formam a base.",
+       "O Comitê Gestor do IBS (estados + municípios) já está em funcionamento."
+     ],
+     aten:"Os regulamentos ainda recebem ajustes (como os de 10/11) — vale acompanhar as versões."},
+    {status:"vem", quando:"1º/01/2027", titulo:"CBS passa a ser cobrada de verdade (substitui PIS/Cofins)",
+     pontos:[
+       "A CBS entra valendo no lugar de PIS e Cofins.",
+       "A alíquota de referência será fixada pelo Senado até 15/12/2026 (estimativa do TCU: ~11,3%).",
+       "O IPI vai a zero para a maioria dos produtos (com exceção da Zona Franca de Manaus)."
+     ],
+     aten:"É a virada mais pesada: todo o cálculo de PIS/Cofins muda. Sistemas, cadastros e preços precisam estar prontos."},
+    {status:"vem", quando:"2027", titulo:"Imposto Seletivo entra em cena",
+     pontos:[
+       "Incide sobre itens específicos: cigarro, bebidas alcoólicas e açucaradas, veículos, apostas.",
+       "É o chamado “imposto do pecado”, para desestimular o consumo de certos produtos."
+     ],
+     aten:"Quem lida com esses setores precisa olhar o IS com atenção redobrada."},
+    {status:"vem", quando:"2027", titulo:"Split payment e IBS seguem em teste",
+     pontos:[
+       "O IBS continua em teste (0,1%) em 2027.",
+       "O split payment (recolhimento automático no pagamento) começa de forma facultativa e escalonada — não completo já em janeiro.",
+       "As penalidades por falhas no preenchimento das notas passam a valer."
+     ],
+     aten:"O split muda o fluxo de caixa quando chegar pra valer — bom entender o conceito desde já."}
+  ],
+  esperto: [
+    {quando:"15/12/2026", nivel:"alto", texto:"<b>Senado fecha a alíquota da CBS de 2027.</b> É o número que vai pautar todo o cálculo do ano que vem."},
+    {quando:"15/12/2026", nivel:"medio", texto:"2ª fase de obrigações (incl. DeRE) ajustada pelo CG-IBS — confira os novos prazos."},
+    {quando:"01/01/2027", nivel:"alto", texto:"CBS começa a ser cobrada; IPI→0 (exceto ZFM); Imposto Seletivo entra. Dispensa de CNPJ p/ produtor rural PF e transportador autônomo que não optarem pelo regime regular (até 31/12/2028)."}
+  ],
+  num: { val:"~11,3%", leg:"é a estimativa de alíquota de referência da CBS calculada pelo <b>TCU</b> para 2027. O número final sai no Senado até 15/12." },
+  gloss: { termo:"DeRE — Declaração de Regimes Específicos",
+    def:"Obrigação acessória do IBS/CBS em que a empresa declara os regimes tributários específicos a que está sujeita. O Comitê Gestor prorrogou parte dos prazos para dar tempo de adequação." }
+}
+];
+
+/* ===================== RENDER ===================== */
+const ed = EDICOES[0];
+const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const $ = id => document.getElementById(id);
+
+$('m-num').textContent = "#" + String(ed.numero).padStart(3,'0');
+$('m-data').textContent = ed.dataLabel;
+$('destaque').innerHTML = ed.destaque;
+
+/* contagem regressiva */
+(function(){
+  const alvo = new Date(DATA_CBS).getTime();
+  const dias = Math.ceil((alvo - Date.now())/86400000);
+  if(dias > 0){ $('cd-num').textContent = dias; $('cd-lbl').innerHTML = "dia(s) para a <b>CBS começar a ser cobrada</b> (1º/01/2027)"; }
+  else { $('cd-num').textContent = "🚀"; $('cd-lbl').innerHTML = "A <b>CBS já está em vigor</b> — estamos na nova era tributária."; }
+})();
+
+/* tldr */
+ed.tldr.forEach(i=>{ const li=document.createElement('li'); li.innerHTML=`<span class="dot">${i.e}</span><span>${i.t}</span>`; $('tldr').appendChild(li); });
+
+/* noticias */
+ed.noticias.forEach(n=>{
+  const d=document.createElement('div'); d.className='noticia';
+  const tag = n.tag==='aconteceu' ? '<span class="tag ac">aconteceu</span>' : '<span class="tag vem">vem aí</span>';
+  d.innerHTML = `<div class="head">${tag}<span class="dt">${n.data}</span></div>
+    <h3>${n.titulo}</h3><p>${n.resumo}</p>
+    ${n.fonte?`<p style="margin:7px 0 0"><a class="src" href="${n.fonte}" target="_blank" rel="noopener">ver a fonte ↗</a></p>`:''}`;
+  $('noticias').appendChild(d);
+});
+
+/* mudancas */
+const stLabel = {vale:'já vale', vem:'vem aí', def:'em definição'};
+ed.mudancas.forEach(m=>{
+  const d=document.createElement('div'); d.className='mud';
+  d.innerHTML = `<span class="st ${m.status}">${stLabel[m.status]||''}</span>
+    <h3>${m.titulo} ${m.quando?`<span class="quando">· ${m.quando}</span>`:''}</h3>
+    <ul>${m.pontos.map(p=>`<li>${p}</li>`).join('')}</ul>
+    ${m.aten?`<div class="aten"><b>⚠️ Fique esperto:</b> ${m.aten}</div>`:''}`;
+  $('mudancas').appendChild(d);
+});
+
+/* fique esperto */
+ed.esperto.forEach(e=>{
+  const r=document.createElement('div'); r.className='row';
+  r.innerHTML = `<div class="when ${e.nivel}">${e.quando}</div><div class="what">${e.texto}</div>`;
+  $('esperto').appendChild(r);
+});
+
+/* num + gloss */
+$('num-val').textContent = ed.num.val; $('num-leg').innerHTML = ed.num.leg;
+$('gloss-termo').textContent = ed.gloss.termo; $('gloss-def').textContent = ed.gloss.def;
+
+/* simulador */
+const inp=$('sim-in');
+function calcSim(){ const v=parseFloat(String(inp.value).replace(/\./g,'').replace(',','.'))||0;
+  const cbs=v*0.009, ibs=v*0.001;
+  $('o-cbs').textContent=brl(cbs); $('o-ibs').textContent=brl(ibs); $('o-tot').textContent=brl(cbs+ibs); }
+inp.addEventListener('input',calcSim); calcSim();
+
+/* ====== destinatarios (localStorage) ====== */
+const LS_KEY='cafe_reforma_dest';
+function loadDest(){ try{ return JSON.parse(localStorage.getItem(LS_KEY))||[]; }catch(e){ return []; } }
+function saveDest(l){ try{ localStorage.setItem(LS_KEY, JSON.stringify(l)); }catch(e){} }
+let dests = loadDest();
+function renderDest(){
+  const box=$('dest-chips'); box.innerHTML='';
+  $('dest-empty').style.display = dests.length? 'none':'block';
+  dests.forEach((em,i)=>{
+    const c=document.createElement('span'); c.className='chip';
+    c.innerHTML = `${em} <button title="remover">✕</button>`;
+    c.querySelector('button').onclick=()=>{ dests.splice(i,1); saveDest(dests); renderDest(); updateMailto(); };
+    box.appendChild(c);
+  });
+}
+$('dest-add').onclick=()=>{
+  const v=$('dest-in').value.trim();
+  if(v && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) && !dests.includes(v)){ dests.push(v); saveDest(dests); $('dest-in').value=''; renderDest(); updateMailto(); }
+  else { $('dest-in').focus(); }
+};
+$('dest-in').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('dest-add').click(); }});
+
+/* ====== e-mail do dia ====== */
+function link(){ return SHARE_URL || window.location.href.split('#')[0]; }
+function assunto(){ return `Café com Reforma ☕ #${String(ed.numero).padStart(3,'0')} — ${ed.data.split('-').reverse().join('/')}`; }
+function emailHTML(){
+  const l=link();
+  const bullets=ed.tldr.map(i=>`<li style="margin:4px 0">${i.t}</li>`).join('');
+  const nots=ed.noticias.slice(0,3).map(n=>`<li style="margin:6px 0"><b>${n.data} — ${n.titulo}.</b> <span style="color:#555">${n.resumo}</span></li>`).join('');
+  const topEsp=ed.esperto[0]?`<p style="margin:14px 0 4px"><b>🚨 Fique esperto (${ed.esperto[0].quando}):</b> ${ed.esperto[0].texto}</p>`:'';
+  return `
+<div style="font-family:Arial,Helvetica,sans-serif;color:#2b2621;max-width:620px">
+  <div style="font-size:22px"><b>☕ Café com Reforma</b></div>
+  <div style="color:#6f6657;font-size:13px;margin-bottom:12px">Edição #${String(ed.numero).padStart(3,'0')} · ${ed.dataLabel}</div>
+  <p style="font-size:16px;margin:0 0 10px"><b>${ed.destaque}</b></p>
+  <p style="margin:0 0 4px"><b>⏱️ Em 10 segundos</b></p>
+  <ul style="margin:0 0 6px;padding-left:20px">${bullets}</ul>
+  <p style="margin:14px 0 4px"><b>📰 No radar</b></p>
+  <ul style="margin:0;padding-left:20px">${nots}</ul>
+  ${topEsp}
+  <p style="margin:18px 0">
+    <a href="${l}" style="background:#0f766e;color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:bold">👉 Abrir o radar completo (mudanças-chave, prazos e simulador)</a>
+  </p>
+  <p style="color:#8a8275;font-size:12px">Boletim interno · conteúdo informativo, não substitui orientação técnica formal.</p>
+</div>`.trim();
+}
+function emailTexto(){
+  const l=link();
+  const strip=s=>s.replace(/<[^>]+>/g,'');
+  const bullets=ed.tldr.map(i=>"• "+strip(i.t)).join('\n');
+  const nots=ed.noticias.slice(0,3).map(n=>`• ${n.data} — ${n.titulo}. ${n.resumo}`).join('\n');
+  const esp=ed.esperto[0]?`\n\n🚨 Fique esperto (${ed.esperto[0].quando}): ${strip(ed.esperto[0].texto)}`:'';
+  return `☕ Café com Reforma — Edição #${String(ed.numero).padStart(3,'0')} · ${ed.dataLabel}\n\n${strip(ed.destaque)}\n\n⏱️ Em 10 segundos\n${bullets}\n\n📰 No radar\n${nots}${esp}\n\n👉 Abrir o radar completo:\n${l}\n\nBoletim interno · conteúdo informativo.`;
+}
+function updateMailto(){
+  $('btn-mailto').href = `mailto:${encodeURIComponent(dests.join(','))}?subject=${encodeURIComponent(assunto())}&body=${encodeURIComponent(emailTexto())}`;
+}
+$('btn-copy').onclick=async()=>{
+  const ok=()=>{const c=$('copied');c.classList.add('show');setTimeout(()=>c.classList.remove('show'),6000);};
+  try{
+    const item=new ClipboardItem({'text/html':new Blob([emailHTML()],{type:'text/html'}),'text/plain':new Blob([emailTexto()],{type:'text/plain'})});
+    await navigator.clipboard.write([item]); ok();
+  }catch(e){
+    try{ await navigator.clipboard.writeText(emailTexto()); ok(); }
+    catch(e2){ const ta=document.createElement('textarea'); ta.value=emailTexto(); document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); ok(); }
+  }
+};
+renderDest(); updateMailto();
+
+/* arquivo */
+const ant=EDICOES.slice(1);
+if(ant.length){ $('arch-empty').style.display='none';
+  ant.forEach(a=>{ const el=document.createElement('a'); el.href="#";
+    el.innerHTML=`<b>#${String(a.numero).padStart(3,'0')}</b> — ${a.destaque? a.destaque.replace(/<[^>]+>/g,'').slice(0,70)+'…' : 'edição'} <span class="dt">· ${a.dataLabel}</span>`;
+    el.onclick=ev=>ev.preventDefault(); $('arch-list').appendChild(el); });
+}
+</script>
+</body>
+</html>
