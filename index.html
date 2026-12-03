@@ -7,156 +7,177 @@
 <script>document.documentElement.className='js';</script>
 <style>
   :root{
-    --bg:#f6f1e8; --paper:#fffdf8; --card:#fffdf9; --ink:#2a2521; --muted:#726857;
-    --line:#e8dfd0; --brand:#0f6b63; --brand-d:#0b544e; --brand-soft:#d6ebe8;
-    --amber:#b45309; --amber-soft:#f8e6cf; --green:#15803d; --green-soft:#dcf0df;
-    --red:#b4342a; --red-soft:#f7ddd9; --blue:#2155c4; --blue-soft:#dde6fb;
-    --shadow:0 1px 2px rgba(42,37,33,.05),0 10px 30px rgba(42,37,33,.07);
+    --cream:#f6f0e6; --paper:#fffdf8; --sand:#efe4d3; --ink:#2a2420; --muted:#6e6253;
+    --line:#e6dccb;
+    --blue:#1d4e89; --blue-d:#143862; --blue-soft:#dde7f3;
+    --brown:#7a5234; --brown-d:#5c3d26; --brown-soft:#ecdcc7;
+    --amber:#9a5b12; --amber-soft:#f6e6cc;
+    --red:#b23a2c; --red-soft:#f6ddd7;
+    --green:#2f6f4f; --green-soft:#dcefe3;
+    --shadow:0 1px 2px rgba(42,36,32,.05),0 12px 34px rgba(42,36,32,.08);
     --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    --radius:20px;
+    --maxw:920px; --radius:20px;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
-  body{background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.55; -webkit-font-smoothing:antialiased}
-  .wrap{max-width:740px; margin:0 auto; padding:0 18px 72px}
-  a{color:var(--brand)}
-  /* reveal */
+  body{background:var(--cream); color:var(--ink); font-family:var(--sans); line-height:1.55; -webkit-font-smoothing:antialiased}
+  .inner{max-width:var(--maxw); margin:0 auto; padding:0 20px}
   .js .reveal{opacity:0; transform:translateY(16px)}
   .reveal.in{opacity:1; transform:none; transition:opacity .6s ease, transform .6s ease}
-  @media (prefers-reduced-motion:reduce){ .js .reveal{opacity:1!important; transform:none!important} .steam *{animation:none!important} }
+  @media (prefers-reduced-motion:reduce){ .js .reveal{opacity:1!important;transform:none!important} .steam *{animation:none!important} }
+
+  /* ===== bands (faixas full-width) ===== */
+  .band{width:100%}
+  .band-cream{background:var(--cream)} .band-sand{background:var(--sand)} .band-paper{background:var(--paper)}
+  .band .inner{padding-top:30px; padding-bottom:30px}
 
   /* ===== HERO ===== */
-  .hero{position:relative; margin:0 -18px; padding:30px 18px 26px; color:#fff; overflow:hidden;
-    background:radial-gradient(130% 120% at 15% -10%, #15847a 0%, #0f6b63 42%, #0b544e 100%)}
-  .hero::after{content:""; position:absolute; inset:0; opacity:.14; pointer-events:none;
-    background-image:radial-gradient(circle at 1px 1px, #fff 1px, transparent 0); background-size:22px 22px}
-  .hero-in{position:relative; max-width:740px; margin:0 auto}
-  .brand{display:flex; align-items:center; gap:14px}
-  .logo-mark{width:52px; height:52px; flex:0 0 auto; filter:drop-shadow(0 2px 6px rgba(0,0,0,.18))}
-  .brand .wm h1{font-family:var(--serif); font-weight:600; font-size:27px; margin:0; letter-spacing:.2px}
-  .brand .wm p{margin:3px 0 0; font-size:13px; opacity:.86; letter-spacing:.2px}
-  .hero-foot{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:22px}
-  .cd{display:flex; align-items:center; gap:14px}
-  .cd .big{font-family:var(--serif); font-size:50px; line-height:.9; font-weight:600}
-  .cd .lbl{font-size:13px; opacity:.9; max-width:200px}
-  .cd .lbl b{font-weight:700}
-  .ed-pill{font-size:12px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); padding:6px 12px; border-radius:999px; white-space:nowrap}
+  .hero{position:relative; color:#fff; overflow:hidden;
+    background:radial-gradient(120% 130% at 85% -10%, #2a6aad 0%, #1d4e89 45%, #143862 100%)}
+  .hero::after{content:"";position:absolute;inset:0;opacity:.10;pointer-events:none;
+    background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:24px 24px}
+  .hero .inner{position:relative; padding:34px 20px 30px; display:grid; grid-template-columns:1.3fr .9fr; gap:22px; align-items:center}
+  .brand{display:flex; align-items:center; gap:16px}
+  .logo-mark{width:62px;height:62px;flex:0 0 auto;filter:drop-shadow(0 3px 7px rgba(0,0,0,.22))}
+  .brand .wm h1{font-family:var(--serif);font-weight:600;font-size:30px;margin:0;letter-spacing:.2px}
+  .brand .wm p{margin:4px 0 0;font-size:13.5px;opacity:.85}
+  .hero-foot{margin-top:24px}
+  .cd{display:flex;align-items:center;gap:16px}
+  .cd .big{font-family:var(--serif);font-size:56px;line-height:.9;font-weight:600;color:#ffd9a3}
+  .cd .lbl{font-size:13.5px;opacity:.92;max-width:220px} .cd .lbl b{font-weight:700;color:#fff}
+  .ed-pill{display:inline-block;margin-top:16px;font-size:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:6px 13px;border-radius:999px}
   .ed-pill b{font-weight:700}
+  .hero-art{justify-self:center}
+  .hero-art svg{width:100%;max-width:260px;height:auto}
 
-  /* ===== generic card ===== */
-  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; margin:18px 0}
-  .kicker{display:flex; align-items:center; gap:7px; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--brand); margin:0 0 12px}
-  h2.sec{font-family:var(--serif); font-weight:600; font-size:21px; margin:0 0 8px; letter-spacing:.2px}
+  /* ===== cards / sections ===== */
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin:16px 0}
+  .kicker{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 12px}
+  .kicker .ic{width:26px;height:26px;flex:0 0 auto;display:grid;place-items:center;background:var(--blue-soft);border-radius:8px;color:var(--blue)}
+  .kicker .ic svg{width:16px;height:16px}
+  .kicker.k-brown{color:var(--brown)} .kicker.k-brown .ic{background:var(--brown-soft);color:var(--brown)}
+  .kicker.k-red{color:var(--red)} .kicker.k-red .ic{background:var(--red-soft);color:var(--red)}
+  h2.sec{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 8px;letter-spacing:.2px}
   .muted{color:var(--muted)}
+  .section-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .section-head .emb{width:46px;height:46px;flex:0 0 auto}
 
   /* destaque */
-  .destaque{background:linear-gradient(180deg,#fbeedd,#fffaf2); border-color:#f0d9bb}
-  .destaque .txt{font-family:var(--serif); font-size:19px; line-height:1.45; color:#5a3a12}
-  .destaque .txt b{color:#8a4b0a}
+  .destaque{background:linear-gradient(180deg,#f0e7d7,#fffaf1);border-color:#e4d4bb;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+  .destaque .txt{font-family:var(--serif);font-size:19px;line-height:1.45;color:#5a3a12}
+  .destaque .txt b{color:#7a4a0c}
 
-  /* tldr */
-  .tldr{background:linear-gradient(180deg,#d9ece9,#f1f8f6); border-color:#cbe4e0}
-  .tldr ul{margin:0; padding:0; list-style:none}
-  .tldr li{display:flex; gap:12px; align-items:flex-start; padding:8px 0; font-size:15px}
-  .tldr li+li{border-top:1px dashed #cbe0dc}
-  .tldr li span.dot{flex:0 0 auto; width:30px; height:30px; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:16px; box-shadow:var(--shadow)}
+  /* 10 segundos -> 3 colunas */
+  .tldr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .tcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+  .tcard .e{font-size:26px} .tcard .t{font-size:13.5px;margin-top:6px}
 
-  /* ===== TIMELINE ===== */
-  .tl-track{display:flex; gap:0; margin:6px 0 2px; overflow-x:auto; padding-bottom:6px; scrollbar-width:none}
+  /* timeline */
+  .tl-wrap{display:grid;grid-template-columns:1fr;gap:4px}
+  .tl-track{display:flex;margin:10px 0 2px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
   .tl-track::-webkit-scrollbar{display:none}
-  .tl-node{flex:1 0 auto; min-width:74px; background:none; border:0; cursor:pointer; text-align:center; position:relative; padding:18px 6px 6px; font-family:inherit}
-  .tl-node::before{content:""; position:absolute; top:7px; left:0; right:0; height:3px; background:var(--line)}
+  .tl-node{flex:1 0 auto;min-width:80px;background:none;border:0;cursor:pointer;text-align:center;position:relative;padding:20px 6px 6px;font-family:inherit}
+  .tl-node::before{content:"";position:absolute;top:8px;left:0;right:0;height:3px;background:var(--line)}
   .tl-node:first-child::before{left:50%} .tl-node:last-child::before{right:50%}
-  .tl-node .dotp{position:absolute; top:2px; left:50%; transform:translateX(-50%); width:13px; height:13px; border-radius:50%; background:#fff; border:3px solid var(--line); transition:.2s}
-  .tl-node .yr{font-family:var(--serif); font-size:16px; font-weight:600; color:var(--muted); transition:.2s}
-  .tl-node.done::before{background:var(--brand-soft)} .tl-node.done .dotp{border-color:var(--brand)}
-  .tl-node.here .dotp{border-color:var(--amber); background:var(--amber); box-shadow:0 0 0 4px var(--amber-soft)}
-  .tl-node.here .yr{color:var(--amber)}
-  .tl-node.active .dotp{transform:translateX(-50%) scale(1.25); border-color:var(--brand); background:var(--brand)}
+  .tl-node .dotp{position:absolute;top:2px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:.2s}
+  .tl-node .yr{font-family:var(--serif);font-size:16px;font-weight:600;color:var(--muted);transition:.2s}
+  .tl-node.done::before{background:var(--blue-soft)} .tl-node.done .dotp{border-color:var(--blue)}
+  .tl-node.here .dotp{border-color:var(--brown);background:var(--brown);box-shadow:0 0 0 4px var(--brown-soft)}
+  .tl-node.here .yr{color:var(--brown)}
+  .tl-node.active .dotp{transform:translateX(-50%) scale(1.3);border-color:var(--blue);background:var(--blue)}
   .tl-node.active .yr{color:var(--ink)}
-  .tl-here{display:block; font-size:9.5px; font-weight:800; letter-spacing:.06em; color:var(--amber); text-transform:uppercase; margin-top:2px}
-  .tl-info{margin-top:14px; background:#faf6ee; border:1px solid var(--line); border-radius:14px; padding:14px 16px; min-height:64px}
-  .tl-info h4{margin:0 0 4px; font-size:15px} .tl-info p{margin:0; font-size:14px; color:#4b4238}
+  .tl-here{display:block;font-size:9.5px;font-weight:800;letter-spacing:.05em;color:var(--brown);text-transform:uppercase;margin-top:2px}
+  .tl-info{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;min-height:70px}
+  .tl-info h4{margin:0 0 3px;font-size:16px} .tl-info p{margin:0;font-size:14px;color:#4b4238}
 
-  /* ===== noticias ===== */
-  .filters{display:flex; gap:8px; margin:0 0 14px; flex-wrap:wrap}
-  .fbtn{font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer}
-  .fbtn.on{background:var(--brand); color:#fff; border-color:var(--brand)}
-  .noticia{border-left:3px solid var(--line); padding:3px 0 16px 15px; margin-left:2px}
+  /* noticias */
+  .filters{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+  .fbtn{font-size:12.5px;font-weight:600;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+  .fbtn.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .noticia{border-left:3px solid var(--line);padding:3px 0 16px 15px;margin-left:2px}
   .noticia:last-child{padding-bottom:0}
-  .noticia .head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px}
-  .tag{font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:2px 9px; border-radius:999px}
-  .tag.ac{background:var(--green-soft); color:var(--green)} .tag.vem{background:var(--blue-soft); color:var(--blue)}
-  .noticia .dt{font-size:12px; color:var(--muted); font-weight:700}
-  .noticia h3{font-size:16px; margin:2px 0 4px; font-weight:650}
-  .noticia p{font-size:14px; margin:0; color:#4b4238}
-  a.src{color:var(--brand); font-size:12.5px; text-decoration:none; border-bottom:1px solid var(--brand-soft)}
-  a.src:hover{border-color:var(--brand)}
+  .noticia .head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+  .tag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:2px 9px;border-radius:999px}
+  .tag.ac{background:var(--blue-soft);color:var(--blue)} .tag.vem{background:var(--brown-soft);color:var(--brown)}
+  .noticia .dt{font-size:12px;color:var(--muted);font-weight:700}
+  .noticia h3{font-size:16px;margin:2px 0 4px;font-weight:650}
+  .noticia p{font-size:14px;margin:0;color:#4b4238}
+  a.src{display:inline-flex;align-items:center;gap:5px;color:var(--blue);font-size:12.5px;text-decoration:none;font-weight:600;background:var(--blue-soft);padding:4px 10px;border-radius:999px;margin-top:8px}
+  a.src:hover{background:#cdddf0}
 
   /* mudancas */
-  .mud{border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-top:14px; background:#fff}
-  .mud .st{display:inline-block; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:3px 10px; border-radius:999px; margin-bottom:8px}
-  .st.vale{background:var(--green-soft); color:var(--green)} .st.vem{background:var(--blue-soft); color:var(--blue)} .st.def{background:var(--amber-soft); color:var(--amber)}
-  .mud h3{font-size:16.5px; margin:0 0 8px; font-weight:650}
-  .mud h3 .quando{font-size:12.5px; color:var(--muted); font-weight:600}
-  .mud ul{margin:0; padding-left:18px}
-  .mud li{font-size:14px; margin:5px 0}
-  .mud .aten{margin-top:10px; font-size:13.5px; background:#fdf5ea; border-radius:11px; padding:10px 12px; border-left:3px solid var(--amber)}
-  .mud .aten b{color:var(--amber)}
+  .mud{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-top:14px;background:#fff}
+  .mud .st{display:inline-block;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:999px;margin-bottom:8px}
+  .st.vale{background:var(--blue-soft);color:var(--blue)} .st.vem{background:var(--brown-soft);color:var(--brown)} .st.def{background:var(--amber-soft);color:var(--amber)}
+  .mud h3{font-size:16.5px;margin:0 0 8px;font-weight:650}
+  .mud h3 .quando{font-size:12.5px;color:var(--muted);font-weight:600}
+  .mud ul{margin:0;padding-left:18px} .mud li{font-size:14px;margin:5px 0}
+  .mud .aten{margin-top:10px;font-size:13.5px;background:#fbf2e4;border-radius:11px;padding:10px 12px;border-left:3px solid var(--brown)}
+  .mud .aten b{color:var(--brown)}
 
   /* fique esperto */
-  .esperto .row{display:flex; gap:14px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--line)}
+  .esperto .row{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
   .esperto .row:last-child{border-bottom:0}
-  .esperto .when{flex:0 0 auto; width:94px; font-weight:800; font-size:13.5px; font-family:var(--serif)}
+  .esperto .when{flex:0 0 auto;width:96px;font-weight:800;font-size:13.5px;font-family:var(--serif)}
   .esperto .when.alto{color:var(--red)} .esperto .when.medio{color:var(--amber)}
   .esperto .what{font-size:14px}
 
-  /* num + gloss */
-  .num{display:flex; align-items:center; gap:18px; background:linear-gradient(180deg,#f7e6cf,#fff7ec); border-color:#f0d9bb}
-  .num .val{font-family:var(--serif); font-size:44px; font-weight:700; color:var(--amber)}
-  .num .leg{font-size:14.5px}
-  .gloss{background:linear-gradient(180deg,#f1ece2,#fffdf9)}
-  .gloss .term{font-family:var(--serif); font-weight:600; font-size:17px} .gloss .def{font-size:14.5px; margin-top:4px}
+  /* duo (num + gloss) */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .num{display:flex;align-items:center;gap:16px;background:linear-gradient(180deg,#e6ddf0 0,#f1e9d9 0,#fff8ec 100%);border-color:#e4d4bb}
+  .num .val{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--brown)}
+  .num .leg{font-size:14px}
+  .gloss{background:linear-gradient(180deg,#e3ecf6,#fffdf9)}
+  .gloss .term{font-family:var(--serif);font-weight:600;font-size:17px} .gloss .def{font-size:14px;margin-top:4px}
 
   /* sim */
-  .sim label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
-  .sim input[type=number]{width:100%; font-size:17px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink)}
-  .sim input:focus{outline:2px solid var(--brand-soft); border-color:var(--brand)}
-  .simout{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px}
-  .simout .box{background:#fff; border:1px solid var(--line); border-radius:13px; padding:13px; text-align:center}
-  .simout .box .t{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
-  .simout .box .v{font-family:var(--serif); font-size:21px; font-weight:600; margin-top:4px}
-  .simout .cbs .v{color:var(--brand)} .simout .ibs .v{color:var(--amber)} .simout .tot .v{color:var(--ink)}
-  .note{font-size:12.5px; color:var(--muted); margin-top:12px; background:#faf5ec; border-radius:11px; padding:10px 12px}
+  .sim label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .sim input[type=number]{width:100%;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  .sim input:focus{outline:2px solid var(--blue-soft);border-color:var(--blue)}
+  .simout{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+  .simout .box{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;text-align:center}
+  .simout .box .t{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+  .simout .box .v{font-family:var(--serif);font-size:21px;font-weight:600;margin-top:4px}
+  .simout .cbs .v{color:var(--blue)} .simout .ibs .v{color:var(--brown)} .simout .tot .v{color:var(--ink)}
+  .note{font-size:12.5px;color:var(--muted);margin-top:12px;background:#faf5ec;border-radius:11px;padding:10px 12px}
+
+  /* fontes */
+  .fontes a{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
+  .fontes a:last-child{border-bottom:0} .fontes a:hover{color:var(--blue)}
+  .fontes .fav{width:26px;height:26px;flex:0 0 auto;border-radius:7px;background:var(--brown-soft);color:var(--brown);display:grid;place-items:center;font-weight:800;font-size:12px;font-family:var(--serif)}
+  .fontes .ft{flex:1} .fontes .dom{font-size:12px;color:var(--muted);white-space:nowrap}
 
   /* dest */
-  .dest .inrow{display:flex; gap:8px; margin:10px 0}
-  .dest input[type=email]{flex:1; font-size:14.5px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink)}
-  .dest input:focus{outline:2px solid var(--brand-soft); border-color:var(--brand)}
-  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
-  .chip{display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 10px 6px 12px; font-size:13.5px}
-  .chip button{border:0; background:#eee8dd; width:18px; height:18px; border-radius:50%; cursor:pointer; font-size:12px; line-height:1; color:var(--muted)}
-  .chip button:hover{background:var(--red-soft); color:var(--red)}
-  .empty{font-size:13px; color:var(--muted); margin-top:4px}
-  .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; justify-content:center}
-  .btn{appearance:none; border:0; cursor:pointer; font-size:14.5px; font-weight:600; padding:13px 18px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:8px}
-  .btn.primary{background:var(--brand); color:#fff} .btn.primary:hover{background:var(--brand-d)}
-  .btn.ghost{background:#fff; color:var(--brand); border:1px solid var(--brand-soft)} .btn.ghost:hover{border-color:var(--brand)}
-  .btn.sm{padding:11px 14px; font-size:14px}
-  .copied{font-size:13px; color:var(--green); font-weight:600; margin-top:10px; text-align:center; display:none}
+  .dest .inrow{display:flex;gap:8px;margin:10px 0}
+  .dest input[type=email]{flex:1;font-size:14.5px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  .dest input:focus{outline:2px solid var(--blue-soft);border-color:var(--blue)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px 6px 12px;font-size:13.5px}
+  .chip button{border:0;background:#eee6d8;width:18px;height:18px;border-radius:50%;cursor:pointer;font-size:12px;line-height:1;color:var(--muted)}
+  .chip button:hover{background:var(--red-soft);color:var(--red)}
+  .empty{font-size:13px;color:var(--muted);margin-top:4px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+  .btn{appearance:none;border:0;cursor:pointer;font-size:14.5px;font-weight:600;padding:13px 18px;border-radius:12px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .btn.primary{background:var(--blue);color:#fff} .btn.primary:hover{background:var(--blue-d)}
+  .btn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue-soft)} .btn.ghost:hover{border-color:var(--blue)}
+  .btn.sm{padding:11px 14px;font-size:14px}
+  .copied{font-size:13px;color:var(--green);font-weight:600;margin-top:10px;text-align:center;display:none}
   .copied.show{display:block}
 
   /* arquivo + footer */
-  .arch a{display:block; padding:10px 0; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:14px}
-  .arch a:last-child{border-bottom:0}
-  .arch a:hover{color:var(--brand)} .arch .dt{color:var(--muted); font-size:12.5px}
-  footer{text-align:center; font-size:12px; color:var(--muted); margin-top:34px; line-height:1.8}
-  footer .fmark{font-family:var(--serif); color:var(--ink); font-size:14px}
+  .arch a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
+  .arch a:last-child{border-bottom:0} .arch a:hover{color:var(--blue)} .arch .dt{color:var(--muted);font-size:12.5px}
+  footer{background:var(--brown-d);color:#f3e9da;padding:26px 20px;text-align:center}
+  footer .fmark{font-family:var(--serif);font-size:18px;color:#fff}
+  footer p{margin:6px 0 0;font-size:12px;opacity:.85}
 
-  @media (max-width:560px){
-    .simout{grid-template-columns:1fr} .cd .big{font-size:42px}
-    .esperto .when{width:80px} .brand .wm h1{font-size:23px}
+  @media (max-width:640px){
+    .hero .inner{grid-template-columns:1fr} .hero-art{display:none}
+    .tldr-grid{grid-template-columns:1fr} .duo{grid-template-columns:1fr}
+    .simout{grid-template-columns:1fr} .cd .big{font-size:46px}
+    .destaque{grid-template-columns:1fr} .esperto .when{width:82px}
+    .brand .wm h1{font-size:25px}
   }
 </style>
 </head>
@@ -164,142 +185,218 @@
 
 <!-- ===== HERO ===== -->
 <header class="hero">
-  <div class="hero-in">
-    <div class="brand">
-      <svg class="logo-mark" viewBox="0 0 64 64" aria-label="Café com Reforma">
-        <g class="steam" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".7">
-          <path class="s1" d="M23 17 C19 13 27 10 23 5"/>
-          <path class="s2" d="M32 17 C28 13 36 10 32 5"/>
-          <path class="s3" d="M41 17 C37 13 45 10 41 5"/>
-        </g>
-        <ellipse cx="29" cy="24" rx="15" ry="3" fill="#ffffff" opacity=".9"/>
-        <path d="M14 24 H44 V31 A15 15 0 0 1 14 31 Z" fill="#ffffff"/>
-        <path d="M44 27 q9 1 9 7 q0 6 -9 7" fill="none" stroke="#ffffff" stroke-width="3"/>
-        <path d="M13 50 H47" stroke="#f3c38a" stroke-width="3" stroke-linecap="round"/>
-        <path d="M23 36 q6 4 12 0" fill="none" stroke="#0f6b63" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
-      </svg>
-      <div class="wm">
-        <h1>Café com Reforma</h1>
-        <p>Radar diário da Reforma Tributária — sem juridiquês</p>
+  <div class="inner">
+    <div>
+      <div class="brand">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-label="Café com Reforma">
+          <g class="steam" fill="none" stroke="#ffd9a3" stroke-width="2.4" stroke-linecap="round" opacity=".8">
+            <path class="s1" d="M23 17 C19 13 27 10 23 5"/>
+            <path class="s2" d="M32 17 C28 13 36 10 32 5"/>
+            <path class="s3" d="M41 17 C37 13 45 10 41 5"/>
+          </g>
+          <ellipse cx="29" cy="24" rx="15" ry="3" fill="#7a5234"/>
+          <path d="M14 24 H44 V31 A15 15 0 0 1 14 31 Z" fill="#ffffff"/>
+          <path d="M44 27 q9 1 9 7 q0 6 -9 7" fill="none" stroke="#ffffff" stroke-width="3"/>
+          <path d="M13 50 H47" stroke="#ffd9a3" stroke-width="3" stroke-linecap="round"/>
+          <path d="M23 36 q6 4 12 0" fill="none" stroke="#1d4e89" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>
+        </svg>
+        <div class="wm">
+          <h1>Café com Reforma</h1>
+          <p>Radar diário da Reforma Tributária — sem juridiquês</p>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <div class="cd">
+          <div class="big" id="cd-num">—</div>
+          <div class="lbl" id="cd-lbl">calculando…</div>
+        </div>
+        <div class="ed-pill">Edição <b id="m-num"></b> · <span id="m-data"></span></div>
       </div>
     </div>
-    <div class="hero-foot">
-      <div class="cd">
-        <div class="big" id="cd-num">—</div>
-        <div class="lbl" id="cd-lbl">calculando…</div>
-      </div>
-      <div class="ed-pill">Edição <b id="m-num"></b> · <span id="m-data"></span></div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- documento / decreto -->
+        <rect x="18" y="26" width="92" height="118" rx="8" fill="#ffffff"/>
+        <rect x="18" y="26" width="92" height="118" rx="8" stroke="#143862" stroke-width="2.5"/>
+        <rect x="30" y="42" width="44" height="7" rx="3.5" fill="#7a5234"/>
+        <line x1="30" y1="62" x2="98" y2="62" stroke="#c9d6e6" stroke-width="4" stroke-linecap="round"/>
+        <line x1="30" y1="74" x2="98" y2="74" stroke="#c9d6e6" stroke-width="4" stroke-linecap="round"/>
+        <line x1="30" y1="86" x2="80" y2="86" stroke="#c9d6e6" stroke-width="4" stroke-linecap="round"/>
+        <!-- carimbo -->
+        <circle cx="82" cy="116" r="17" fill="none" stroke="#b23a2c" stroke-width="2.5"/>
+        <path d="M74 116 l6 6 l10 -12" stroke="#b23a2c" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- grafico de barras -->
+        <rect x="120" y="96" width="82" height="48" rx="8" fill="#1d4e89"/>
+        <rect x="132" y="120" width="12" height="16" rx="2" fill="#ffd9a3"/>
+        <rect x="150" y="112" width="12" height="24" rx="2" fill="#ffd9a3"/>
+        <rect x="168" y="104" width="12" height="32" rx="2" fill="#ffffff"/>
+        <path d="M130 118 L150 110 L168 102 L186 96" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- xicara -->
+        <g transform="translate(132,30)">
+          <path d="M4 20 H46 V34 A21 21 0 0 1 4 34 Z" fill="#ffffff" stroke="#143862" stroke-width="2.5"/>
+          <path d="M46 24 q13 1 13 10 q0 9 -13 10" fill="none" stroke="#143862" stroke-width="2.5"/>
+          <ellipse cx="25" cy="20" rx="21" ry="4" fill="#7a5234"/>
+          <g stroke="#7a5234" stroke-width="2.4" stroke-linecap="round" opacity=".7">
+            <path d="M16 12 C12 8 20 5 16 0"/><path d="M26 12 C22 8 30 5 26 0"/>
+          </g>
+        </g>
+        <!-- moeda -->
+        <circle cx="40" cy="156" r="14" fill="#ffd9a3" stroke="#7a5234" stroke-width="2.5"/>
+        <text x="40" y="161" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#7a5234" font-weight="bold">R$</text>
+      </svg>
     </div>
   </div>
 </header>
 
-<div class="wrap">
-
-  <!-- DESTAQUE -->
-  <div class="card destaque reveal">
-    <p class="kicker">🗞️ Destaque do dia</p>
-    <div class="txt" id="destaque"></div>
-  </div>
-
-  <!-- EM 10 SEGUNDOS -->
-  <div class="card tldr reveal">
-    <p class="kicker">⏱️ Em 10 segundos</p>
-    <ul id="tldr"></ul>
-  </div>
-
-  <!-- LINHA DO TEMPO -->
-  <div class="card reveal">
-    <p class="kicker">🗺️ A reforma de 2025 a 2033</p>
-    <h2 class="sec">Onde estamos nessa transição</h2>
-    <p class="muted" style="font-size:13.5px;margin:0 0 6px">Toque em um ano para ver o que acontece nele.</p>
-    <div class="tl-track" id="tl-track"></div>
-    <div class="tl-info" id="tl-info"></div>
-  </div>
-
-  <!-- NO RADAR -->
-  <div class="card reveal">
-    <p class="kicker">📰 No radar — o que rolou e o que vem aí</p>
-    <div class="filters" id="filters">
-      <button class="fbtn on" data-f="tudo">Tudo</button>
-      <button class="fbtn" data-f="aconteceu">✅ Aconteceu</button>
-      <button class="fbtn" data-f="vem">🔜 Vem aí</button>
+<!-- ===== DESTAQUE + 10s ===== -->
+<section class="band band-cream">
+  <div class="inner">
+    <div class="card destaque reveal">
+      <svg viewBox="0 0 48 48" width="52" height="52" aria-hidden="true">
+        <rect x="7" y="10" width="30" height="30" rx="4" fill="#fff" stroke="#7a5234" stroke-width="2.4"/>
+        <path d="M37 16 h5 v20 a4 4 0 0 1 -8 0" fill="#fff" stroke="#7a5234" stroke-width="2.4"/>
+        <line x1="13" y1="19" x2="31" y2="19" stroke="#1d4e89" stroke-width="3" stroke-linecap="round"/>
+        <line x1="13" y1="27" x2="31" y2="27" stroke="#c9b79a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="13" y1="34" x2="25" y2="34" stroke="#c9b79a" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div><p class="kicker k-brown" style="margin-bottom:8px"><span class="ic" data-ic="news"></span>Destaque do dia</p>
+      <div class="txt" id="destaque"></div></div>
     </div>
-    <div id="noticias"></div>
-  </div>
 
-  <!-- MUDANÇAS-CHAVE -->
-  <div class="card reveal">
-    <p class="kicker">🔑 Mudanças-chave — os pontos que importam</p>
-    <div id="mudancas"></div>
-  </div>
-
-  <!-- FIQUE ESPERTO -->
-  <div class="card esperto reveal" style="background:linear-gradient(180deg,#fbe7e2,#fffdf9);border-color:#f0cfc8">
-    <p class="kicker" style="color:var(--red)">🚨 Fique esperto — prazos e alertas</p>
-    <div id="esperto"></div>
-  </div>
-
-  <!-- NÚMERO DO DIA -->
-  <div class="card num reveal">
-    <div class="val" id="num-val"></div>
-    <div class="leg"><p class="kicker" style="margin-bottom:4px">🔢 Número do dia</p><span id="num-leg"></span></div>
-  </div>
-
-  <!-- PALAVRA DO DIA -->
-  <div class="card gloss reveal">
-    <p class="kicker">🔤 Palavra do dia</p>
-    <div class="term" id="gloss-termo"></div>
-    <div class="def" id="gloss-def"></div>
-  </div>
-
-  <!-- SIMULADOR -->
-  <div class="card sim reveal">
-    <p class="kicker">🧮 Simulador rápido</p>
-    <h2 class="sec">IBS e CBS numa nota em 2026 (fase de teste)</h2>
-    <label for="sim-in">Valor da operação (R$)</label>
-    <input id="sim-in" type="number" inputmode="decimal" value="1000">
-    <div class="simout">
-      <div class="box cbs"><div class="t">CBS · 0,9%</div><div class="v" id="o-cbs">R$ 9,00</div></div>
-      <div class="box ibs"><div class="t">IBS · 0,1%</div><div class="v" id="o-ibs">R$ 1,00</div></div>
-      <div class="box tot"><div class="t">Destaque total</div><div class="v" id="o-tot">R$ 10,00</div></div>
+    <div class="card reveal">
+      <p class="kicker"><span class="ic" data-ic="clock"></span>Em 10 segundos</p>
+      <div class="tldr-grid" id="tldr"></div>
     </div>
-    <div class="note">💡 Em 2026 é só <b>destaque</b> na nota (sem recolher). A cobrança de verdade da CBS começa em <b>1º/01/2027</b>.</div>
   </div>
+</section>
 
-  <!-- ENVIAR (oculto; aparece só no link #envio) -->
-  <div class="card dest" id="card-envio" style="display:none;background:linear-gradient(180deg,#e4f1ee,#fffdf9);border-color:#cbe4e0">
-    <p class="kicker">📧 Enviar pro time</p>
-    <h2 class="sec">Seus destinatários</h2>
-    <p class="muted" style="font-size:13.5px;margin-top:0">Cadastre os e-mails dos colegas (ficam salvos só no seu navegador). <b>Para o e-mail com o botão clicável</b>, use <b>Copiar</b> e cole num e-mail novo do Gmail/Outlook.</p>
-    <div class="inrow">
-      <input id="dest-in" type="email" placeholder="colega@empresa.com" />
-      <button class="btn primary sm" id="dest-add">+ Adicionar</button>
+<!-- ===== LINHA DO TEMPO ===== -->
+<section class="band band-sand">
+  <div class="inner">
+    <div class="card reveal">
+      <div class="section-head">
+        <svg class="emb" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M6 34 C 16 34 14 16 24 16 S 32 34 42 34" fill="none" stroke="#1d4e89" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"/>
+          <circle cx="6" cy="34" r="5" fill="#1d4e89"/><circle cx="24" cy="16" r="6" fill="#7a5234"/><circle cx="42" cy="34" r="5" fill="#ffd9a3" stroke="#7a5234" stroke-width="2"/>
+        </svg>
+        <div><p class="kicker k-brown" style="margin:0"><span class="ic" data-ic="map"></span>A reforma de 2025 a 2033</p>
+        <h2 class="sec" style="margin:2px 0 0">Onde estamos nessa transição</h2></div>
+      </div>
+      <p class="muted" style="font-size:13.5px;margin:4px 0 0">Toque em um ano para ver o que acontece nele.</p>
+      <div class="tl-track" id="tl-track"></div>
+      <div class="tl-info" id="tl-info"></div>
     </div>
-    <div class="chips" id="dest-chips"></div>
-    <div class="empty" id="dest-empty">Nenhum destinatário ainda. Adicione acima.</div>
-    <div class="actions">
-      <button class="btn primary" id="btn-copy">📋 Copiar e-mail (com botão)</button>
-      <a class="btn ghost" id="btn-mailto" href="#">✉️ Abrir e-mail simples (texto)</a>
+  </div>
+</section>
+
+<!-- ===== NO RADAR ===== -->
+<section class="band band-cream">
+  <div class="inner">
+    <div class="card reveal">
+      <p class="kicker"><span class="ic" data-ic="news"></span>No radar — o que rolou e o que vem aí</p>
+      <div class="filters" id="filters">
+        <button class="fbtn on" data-f="tudo">Tudo</button>
+        <button class="fbtn" data-f="aconteceu">✅ Aconteceu</button>
+        <button class="fbtn" data-f="vem">🔜 Vem aí</button>
+      </div>
+      <div id="noticias"></div>
     </div>
-    <div class="copied" id="copied">✅ Copiado! Cole num e-mail novo do Gmail/Outlook e envie — o botão vai junto.</div>
-    <p class="muted" style="font-size:12px;margin-top:10px;text-align:center">O “e-mail simples” leva só o link em texto — limitação do próprio e-mail (mailto não aceita botão).</p>
-  </div>
 
-  <!-- ARQUIVO -->
-  <div class="card arch reveal">
-    <p class="kicker">🗂️ Edições anteriores</p>
-    <div id="arch-list"></div>
-    <p class="muted empty" id="arch-empty" style="margin:6px 0 0">As edições dos próximos dias aparecem aqui automaticamente.</p>
+    <div class="card reveal">
+      <p class="kicker k-brown"><span class="ic" data-ic="key"></span>Mudanças-chave — os pontos que importam</p>
+      <div id="mudancas"></div>
+    </div>
   </div>
+</section>
 
-  <footer>
-    <div class="fmark">Café com Reforma ☕</div>
-    <div>Boletim interno · conteúdo informativo e educativo, não substitui orientação técnica formal.</div>
-  </footer>
-</div>
+<!-- ===== FIQUE ESPERTO ===== -->
+<section class="band band-sand">
+  <div class="inner">
+    <div class="card esperto reveal" style="background:linear-gradient(180deg,#f7ded8,#fffdf9);border-color:#eccabf">
+      <p class="kicker k-red"><span class="ic" data-ic="bell"></span>Fique esperto — prazos e alertas</p>
+      <div id="esperto"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== NÚMERO + PALAVRA ===== -->
+<section class="band band-cream">
+  <div class="inner">
+    <div class="duo">
+      <div class="card num reveal">
+        <div class="val" id="num-val"></div>
+        <div class="leg"><p class="kicker k-brown" style="margin-bottom:4px"><span class="ic" data-ic="num"></span>Número do dia</p><span id="num-leg"></span><div id="num-fonte" style="margin-top:8px"></div></div>
+      </div>
+      <div class="card gloss reveal">
+        <p class="kicker"><span class="ic" data-ic="book"></span>Palavra do dia</p>
+        <div class="term" id="gloss-termo"></div>
+        <div class="def" id="gloss-def"></div>
+      </div>
+    </div>
+
+    <!-- SIMULADOR -->
+    <div class="card sim reveal">
+      <p class="kicker"><span class="ic" data-ic="calc"></span>Simulador rápido</p>
+      <h2 class="sec">IBS e CBS numa nota em 2026 (fase de teste)</h2>
+      <label for="sim-in">Valor da operação (R$)</label>
+      <input id="sim-in" type="number" inputmode="decimal" value="1000">
+      <div class="simout">
+        <div class="box cbs"><div class="t">CBS · 0,9%</div><div class="v" id="o-cbs">R$ 9,00</div></div>
+        <div class="box ibs"><div class="t">IBS · 0,1%</div><div class="v" id="o-ibs">R$ 1,00</div></div>
+        <div class="box tot"><div class="t">Destaque total</div><div class="v" id="o-tot">R$ 10,00</div></div>
+      </div>
+      <div class="note">💡 Em 2026 é só <b>destaque</b> na nota (sem recolher). A cobrança de verdade da CBS começa em <b>1º/01/2027</b>.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FONTES ===== -->
+<section class="band band-sand">
+  <div class="inner">
+    <div class="card fontes reveal">
+      <p class="kicker k-brown"><span class="ic" data-ic="link"></span>Fontes — links diretos</p>
+      <h2 class="sec" style="margin-bottom:10px">De onde vieram as informações</h2>
+      <div id="fontes-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ENVIAR (oculto; só no link #envio) ===== -->
+<section class="band band-cream">
+  <div class="inner">
+    <div class="card dest" id="card-envio" style="display:none;background:linear-gradient(180deg,#e3ecf6,#fffdf9);border-color:#cfdcec">
+      <p class="kicker"><span class="ic" data-ic="send"></span>Enviar pro time</p>
+      <h2 class="sec">Seus destinatários</h2>
+      <p class="muted" style="font-size:13.5px;margin-top:0">Cadastre os e-mails dos colegas (ficam salvos só no seu navegador). <b>Para o e-mail com o botão clicável</b>, use <b>Copiar</b> e cole num e-mail novo do Gmail/Outlook.</p>
+      <div class="inrow">
+        <input id="dest-in" type="email" placeholder="colega@empresa.com" />
+        <button class="btn primary sm" id="dest-add">+ Adicionar</button>
+      </div>
+      <div class="chips" id="dest-chips"></div>
+      <div class="empty" id="dest-empty">Nenhum destinatário ainda. Adicione acima.</div>
+      <div class="actions">
+        <button class="btn primary" id="btn-copy">📋 Copiar e-mail (com botão)</button>
+        <a class="btn ghost" id="btn-mailto" href="#">✉️ Abrir e-mail simples (texto)</a>
+      </div>
+      <div class="copied" id="copied">✅ Copiado! Cole num e-mail novo do Gmail/Outlook e envie — o botão vai junto.</div>
+      <p class="muted" style="font-size:12px;margin-top:10px;text-align:center">O “e-mail simples” leva só o link em texto — limitação do próprio e-mail (mailto não aceita botão).</p>
+    </div>
+
+    <div class="card arch reveal">
+      <p class="kicker"><span class="ic" data-ic="arch"></span>Edições anteriores</p>
+      <div id="arch-list"></div>
+      <p class="muted empty" id="arch-empty" style="margin:6px 0 0">As edições dos próximos dias aparecem aqui automaticamente.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="fmark">Café com Reforma ☕</div>
+  <p>Boletim interno · conteúdo informativo e educativo, não substitui orientação técnica formal.</p>
+</footer>
 
 <style>
-@keyframes steam{0%{opacity:.15;transform:translateY(2px)}50%{opacity:.75}100%{opacity:.15;transform:translateY(-4px)}}
+@keyframes steam{0%{opacity:.15;transform:translateY(2px)}50%{opacity:.8}100%{opacity:.15;transform:translateY(-4px)}}
 .steam .s1{animation:steam 3.2s ease-in-out infinite}
 .steam .s2{animation:steam 3.2s ease-in-out .5s infinite}
 .steam .s3{animation:steam 3.2s ease-in-out 1s infinite}
@@ -312,9 +409,10 @@
    do marcador abaixo (mesmo formato). Campos:
    { numero, data:"AAAA-MM-DD", dataLabel, destaque,
      tldr:[{e,t}], noticias:[{data,tag:"aconteceu|vem",titulo,resumo,fonte}],
-     mudancas:[{status:"vale|vem|def", quando, titulo, pontos:[], aten}],
+     mudancas:[{status:"vale|vem|def", quando, titulo, pontos:[], aten, fonte}],
      esperto:[{quando, nivel:"alto|medio", texto}],
-     num:{val,leg}, gloss:{termo,def} }
+     num:{val,leg,fonte}, gloss:{termo,def} }
+   (fonte = URL da página de origem; vira link direto e entra na seção Fontes)
 =========================================================== */
 const SHARE_URL = ""; // vazio = usa o próprio endereço onde o site estiver hospedado
 const DATA_CBS = "2027-01-01T00:00:00-03:00"; // virada da cobrança da CBS
@@ -349,6 +447,7 @@ const EDICOES = [
   ],
   mudancas: [
     {status:"vale", quando:"desde 2/12/2026", titulo:"Decreto 13.194/2026 — ajustes no regulamento da CBS",
+     fonte:"https://portaldalegislacao.presidencia.gov.br/ccivil_03/_ato2023-2026/2026/decreto/d13194.htm",
      pontos:[
        "Brindes e doações ganham definição: brinde é item gratuito com fim promocional; na doação, o destaque da CBS não tira do doador a condição de consumidor final nem gera crédito para quem recebe.",
        "Pagamento antecipado e data do fornecimento: prazo de 5 dias para registrar o débito e a data de previsão de entrega na nota passa a valer como data do fornecimento (salvo prova em contrário, limite de 90 dias).",
@@ -359,6 +458,7 @@ const EDICOES = [
      ],
      aten:"A maior parte vale desde 2/12/2026; as mudanças sobre suspensão da CBS na importação de bens (arts. 528–536) só produzem efeito em 1º/01/2027."},
     {status:"vale", quando:"2026", titulo:"Nota fiscal já mostra IBS e CBS (fase de teste)",
+     fonte:"https://www.coad.com.br/home/noticias-detalhe/140204/reforma-tributaria-86-dos-documentos-fiscais-de-empresas-obrigadas-ja-trazem-destaque-da-cbs",
      pontos:[
        "Documentos fiscais destacam CBS 0,9% e IBS 0,1% só para calibrar — sem recolhimento.",
        "O destaque virou obrigatório ao longo de 2026 (a partir de agosto, para quem é obrigado).",
@@ -366,6 +466,7 @@ const EDICOES = [
      ],
      aten:"As multas pelo não preenchimento só começam em 2027 — mas é agora que o sistema se ajusta pra não errar lá na frente."},
     {status:"vale", quando:"2026", titulo:"Base legal e regulamentos já publicados",
+     fonte:"https://www.mattosfilho.com.br/unico/regulamentos-ibs-cbs/",
      pontos:[
        "CBS regulamentada pelo Decreto 12.955/2026; IBS pela Resolução CG-IBS nº 6/2026 (abr/2026).",
        "LC 214/2025 (lei geral) e LC 227/2026 (cria o Comitê Gestor do IBS) formam a base.",
@@ -373,6 +474,7 @@ const EDICOES = [
      ],
      aten:"Os regulamentos ainda recebem ajustes (como os de 10/11) — vale acompanhar as versões."},
     {status:"vem", quando:"1º/01/2027", titulo:"CBS passa a ser cobrada de verdade (substitui PIS/Cofins)",
+     fonte:"https://agenciagov.ebc.com.br/noticias/202611/reforma-tributaria-entenda-as-regras-que-passam-a-valer-a-partir-de-2027-1",
      pontos:[
        "A CBS entra valendo no lugar de PIS e Cofins.",
        "A alíquota de referência será fixada pelo Senado até 15/12/2026 (estimativa do TCU: ~11,3%).",
@@ -380,12 +482,14 @@ const EDICOES = [
      ],
      aten:"É a virada mais pesada: todo o cálculo de PIS/Cofins muda. Sistemas, cadastros e preços precisam estar prontos."},
     {status:"vem", quando:"2027", titulo:"Imposto Seletivo entra em cena",
+     fonte:"https://www.folhape.com.br/economia/governo-preve-arrecadar-r-636-bilhoes-com-nova-cbs-em-2027/509860/",
      pontos:[
        "Incide sobre itens específicos: cigarro, bebidas alcoólicas e açucaradas, veículos, apostas.",
        "É o chamado “imposto do pecado”, para desestimular o consumo de certos produtos."
      ],
      aten:"Quem lida com esses setores precisa olhar o IS com atenção redobrada."},
     {status:"vem", quando:"2027", titulo:"Split payment e IBS seguem em teste",
+     fonte:"https://www.contabeis.com.br/noticias/71509/receita-federal-confirma-split-payment-a-partir-de-2027/",
      pontos:[
        "O IBS continua em teste (0,1%) em 2027.",
        "O split payment (recolhimento automático no pagamento) começa de forma facultativa e escalonada — não completo já em janeiro.",
@@ -398,13 +502,13 @@ const EDICOES = [
     {quando:"15/12/2026", nivel:"medio", texto:"2ª fase de obrigações (incl. DeRE) ajustada pelo CG-IBS — confira os novos prazos."},
     {quando:"01/01/2027", nivel:"alto", texto:"CBS começa a ser cobrada; IPI→0 (exceto ZFM); Imposto Seletivo entra. Dispensa de CNPJ p/ produtor rural PF e transportador autônomo que não optarem pelo regime regular (até 31/12/2028)."}
   ],
-  num: { val:"~11,3%", leg:"é a estimativa de alíquota de referência da CBS calculada pelo <b>TCU</b> para 2027. O número final sai no Senado até 15/12." },
+  num: { val:"~11,3%", leg:"é a estimativa de alíquota de referência da CBS calculada pelo <b>TCU</b> para 2027. O número final sai no Senado até 15/12.",
+    fonte:"https://investnews.com.br/?p=889785" },
   gloss: { termo:"DeRE — Declaração de Regimes Específicos",
     def:"Obrigação acessória do IBS/CBS em que a empresa declara os regimes tributários específicos a que está sujeita. O Comitê Gestor prorrogou parte dos prazos para dar tempo de adequação." }
 }
 ];
 
-/* Linha do tempo (fatos estáveis da transição) */
 const TIMELINE = [
   {ano:"2025", tit:"As leis", txt:"A LC 214/2025 institui o IVA Dual (IBS + CBS). É a base legal de toda a reforma."},
   {ano:"2026", tit:"Ano de teste", txt:"A nota já destaca CBS 0,9% e IBS 0,1% — só para calibrar sistemas, sem recolhimento. É onde estamos agora.", aqui:true},
@@ -414,24 +518,40 @@ const TIMELINE = [
   {ano:"2033", tit:"Novo sistema", txt:"Fim da transição: ficam só IBS + CBS + Imposto Seletivo. ICMS e ISS são extintos."}
 ];
 
+/* ===== ícones SVG (marrom/azul) ===== */
+const ICON = {
+  news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="7" y1="9" x2="13" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18 C 10 18 9 8 14 8 S 20 14 20 14"/><circle cx="4" cy="18" r="1.6" fill="currentColor"/><circle cx="20" cy="14" r="1.6" fill="currentColor"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M15 12v2"/></svg>',
+  bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16 V11 a6 6 0 0 1 12 0 v5 l2 2 H4 Z"/><path d="M10 20 a2 2 0 0 0 4 0"/></svg>',
+  num:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 8h2v9M14 8h3a2 2 0 0 1 0 4h-3 M14 12h3a2.5 2.5 0 0 1 0 5h-3"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5 h9 a2 2 0 0 1 2 2 v12 a2 2 0 0 0 -2 -2 H5 Z"/><path d="M19 5 v12"/></svg>',
+  calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 6 0l2-2a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-2 2a4 4 0 0 0 6 6l1-1"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 L3 11 l7 3 l3 7 Z"/><path d="M21 4 L10 14"/></svg>',
+  arch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="5" width="16" height="4" rx="1"/><path d="M5 9v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>'
+};
+
 /* ===================== RENDER ===================== */
 const ed = EDICOES[0];
 const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const $ = id => document.getElementById(id);
 
+document.querySelectorAll('.ic[data-ic]').forEach(s=>{ s.innerHTML = ICON[s.dataset.ic]||''; });
+
 $('m-num').textContent = "#" + String(ed.numero).padStart(3,'0');
 $('m-data').textContent = ed.dataLabel;
 $('destaque').innerHTML = ed.destaque;
 
-/* contagem regressiva */
 (function(){
   const dias = Math.ceil((new Date(DATA_CBS).getTime() - Date.now())/86400000);
   if(dias > 0){ $('cd-num').textContent = dias; $('cd-lbl').innerHTML = "dias para a <b>CBS começar a ser cobrada</b> (1º/01/2027)"; }
   else { $('cd-num').textContent = "🚀"; $('cd-lbl').innerHTML = "A <b>CBS já está em vigor</b> — nova era tributária."; }
 })();
 
-/* tldr */
-ed.tldr.forEach(i=>{ const li=document.createElement('li'); li.innerHTML=`<span class="dot">${i.e}</span><span>${i.t}</span>`; $('tldr').appendChild(li); });
+/* tldr (3 cartões) */
+ed.tldr.forEach(i=>{ const c=document.createElement('div'); c.className='tcard'; c.innerHTML=`<div class="e">${i.e}</div><div class="t">${i.t}</div>`; $('tldr').appendChild(c); });
 
 /* timeline */
 (function(){
@@ -440,7 +560,7 @@ ed.tldr.forEach(i=>{ const li=document.createElement('li'); li.innerHTML=`<span 
   function show(idx){
     [...track.children].forEach((c,i)=>c.classList.toggle('active', i===idx));
     const t=TIMELINE[idx];
-    info.innerHTML = `<h4>${t.ano} — ${t.tit}</h4><p>${t.txt}</p>`;
+    info.innerHTML = `<div style="font-family:var(--serif);font-size:22px;font-weight:600;color:var(--brown)">${t.ano}</div><div><h4>${t.tit}</h4><p>${t.txt}</p></div>`;
   }
   TIMELINE.forEach((t,i)=>{
     const b=document.createElement('button'); b.className='tl-node';
@@ -460,7 +580,7 @@ ed.tldr.forEach(i=>{ const li=document.createElement('li'); li.innerHTML=`<span 
     const tag = n.tag==='aconteceu' ? '<span class="tag ac">aconteceu</span>' : '<span class="tag vem">vem aí</span>';
     d.innerHTML = `<div class="head">${tag}<span class="dt">${n.data}</span></div>
       <h3>${n.titulo}</h3><p>${n.resumo}</p>
-      ${n.fonte?`<p style="margin:7px 0 0"><a class="src" href="${n.fonte}" target="_blank" rel="noopener">ver a fonte ↗</a></p>`:''}`;
+      ${n.fonte?`<div><a class="src" href="${n.fonte}" target="_blank" rel="noopener">🔗 ver a fonte</a></div>`:''}`;
     box.appendChild(d);
   });
   $('filters').addEventListener('click', ev=>{
@@ -478,7 +598,8 @@ ed.mudancas.forEach(m=>{
   d.innerHTML = `<span class="st ${m.status}">${stLabel[m.status]||''}</span>
     <h3>${m.titulo} ${m.quando?`<span class="quando">· ${m.quando}</span>`:''}</h3>
     <ul>${m.pontos.map(p=>`<li>${p}</li>`).join('')}</ul>
-    ${m.aten?`<div class="aten"><b>⚠️ Fique esperto:</b> ${m.aten}</div>`:''}`;
+    ${m.aten?`<div class="aten"><b>⚠️ Fique esperto:</b> ${m.aten}</div>`:''}
+    ${m.fonte?`<div style="margin-top:10px"><a class="src" href="${m.fonte}" target="_blank" rel="noopener">🔗 ver a fonte</a></div>`:''}`;
   $('mudancas').appendChild(d);
 });
 
@@ -491,7 +612,23 @@ ed.esperto.forEach(e=>{
 
 /* num + gloss */
 $('num-val').textContent = ed.num.val; $('num-leg').innerHTML = ed.num.leg;
+if(ed.num.fonte) $('num-fonte').innerHTML = `<a class="src" href="${ed.num.fonte}" target="_blank" rel="noopener">🔗 ver a fonte</a>`;
 $('gloss-termo').textContent = ed.gloss.termo; $('gloss-def').textContent = ed.gloss.def;
+
+/* fontes (agregadas) */
+(function(){
+  const seen=new Set(), list=$('fontes-list');
+  const add=(t,u)=>{ if(!u||seen.has(u)) return; seen.add(u);
+    let dom=u; try{ dom=new URL(u).hostname.replace(/^www\./,''); }catch(e){}
+    const a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener';
+    a.innerHTML=`<span class="fav">↗</span><span class="ft">${t}</span><span class="dom">${dom}</span>`;
+    list.appendChild(a);
+  };
+  ed.noticias.forEach(n=>add(n.titulo, n.fonte));
+  ed.mudancas.forEach(m=>add(m.titulo, m.fonte));
+  if(ed.num&&ed.num.fonte) add('Número do dia: '+ed.num.val+' (alíquota estimada da CBS)', ed.num.fonte);
+  if(!list.children.length) list.innerHTML='<p class="muted" style="font-size:13.5px;margin:0">Sem links nesta edição.</p>';
+})();
 
 /* simulador */
 const inp=$('sim-in');
@@ -530,15 +667,15 @@ function emailHTML(){
   return `
 <div style="font-family:Arial,Helvetica,sans-serif;background:#f1ede6;padding:24px">
   <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e7ded0">
-    <div style="background:#0f6b63;background:linear-gradient(120deg,#15847a,#0b544e);padding:22px 24px;color:#ffffff">
+    <div style="background:#1d4e89;background:linear-gradient(120deg,#2a6aad,#143862);padding:22px 24px;color:#ffffff">
       <div style="font-size:24px;font-weight:bold">☕ Café com Reforma</div>
       <div style="font-size:13px;opacity:.9;margin-top:2px">Radar diário da Reforma Tributária</div>
     </div>
     <div style="padding:26px 24px;text-align:center">
-      <div style="display:inline-block;background:#d6ebe8;color:#0f6b63;font-size:12px;font-weight:bold;padding:4px 12px;border-radius:999px">Edição #${String(ed.numero).padStart(3,'0')} · ${ed.data.split('-').reverse().join('/')}</div>
+      <div style="display:inline-block;background:#dde7f3;color:#1d4e89;font-size:12px;font-weight:bold;padding:4px 12px;border-radius:999px">Edição #${String(ed.numero).padStart(3,'0')} · ${ed.data.split('-').reverse().join('/')}</div>
       <p style="font-size:18px;color:#2b2621;margin:16px 0 8px;font-weight:bold">A edição de hoje já está no ar ☀️</p>
       <p style="font-size:14.5px;color:#555555;margin:0 auto 24px;max-width:440px">${ed.destaque}</p>
-      <table role="presentation" cellspacing="0" cellpadding="0" align="center" style="margin:0 auto"><tr><td bgcolor="#0f6b63" style="background-color:#0f6b63;border-radius:12px"><a href="${l}" style="display:inline-block;padding:14px 34px;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none">👉 Abrir o Radar de hoje</a></td></tr></table>
+      <table role="presentation" cellspacing="0" cellpadding="0" align="center" style="margin:0 auto"><tr><td bgcolor="#1d4e89" style="background-color:#1d4e89;border-radius:12px"><a href="${l}" style="display:inline-block;padding:14px 34px;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none">👉 Abrir o Radar de hoje</a></td></tr></table>
       <p style="font-size:12px;color:#8a8275;margin:24px 0 0">Notícias, mudanças-chave e prazos — tudo no site, sempre atualizado.</p>
     </div>
   </div>
@@ -563,7 +700,6 @@ $('btn-copy').onclick=async()=>{
   }
 };
 renderDest(); updateMailto();
-/* painel de envio aparece só no link de admin (com #envio ou ?envio); colegas não veem */
 (function(){ var f=(location.search+location.hash).toLowerCase(); if(f.indexOf('envio')>-1||f.indexOf('admin')>-1){ var c=$('card-envio'); if(c) c.style.display=''; } })();
 
 /* arquivo */
@@ -574,14 +710,14 @@ if(ant.length){ $('arch-empty').style.display='none';
     el.onclick=ev=>ev.preventDefault(); $('arch-list').appendChild(el); });
 }
 
-/* revelar ao rolar (sutil) */
+/* revelar ao rolar */
 (function(){
   const els=[...document.querySelectorAll('.reveal')];
   const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(reduce || !('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
-  const io=new IntersectionObserver((ents)=>{ ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, {threshold:.12});
+  const io=new IntersectionObserver((ents)=>{ ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, {threshold:.1});
   els.forEach(e=>io.observe(e));
-  setTimeout(()=>els.forEach(e=>e.classList.add('in')), 2500); // segurança
+  setTimeout(()=>els.forEach(e=>e.classList.add('in')), 2500);
 })();
 </script>
 </body>
