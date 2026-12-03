@@ -3,182 +3,257 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Café com Reforma ☕</title>
+<title>Café com Reforma ☕ — Radar da Reforma Tributária</title>
+<script>document.documentElement.className='js';</script>
 <style>
   :root{
-    --bg:#f7f3ec; --card:#fffdf9; --ink:#2b2621; --muted:#6f6657;
-    --line:#e7ded0; --brand:#0f766e; --brand-soft:#d7ecea;
-    --amber:#b45309; --amber-soft:#fbe9d4; --green:#15803d; --green-soft:#dcf0df;
-    --red:#b91c1c; --red-soft:#f8dcdc; --blue:#1d4ed8; --blue-soft:#dde6fb;
-    --shadow:0 1px 2px rgba(43,38,33,.06),0 8px 24px rgba(43,38,33,.06);
-    --radius:18px;
+    --bg:#f6f1e8; --paper:#fffdf8; --card:#fffdf9; --ink:#2a2521; --muted:#726857;
+    --line:#e8dfd0; --brand:#0f6b63; --brand-d:#0b544e; --brand-soft:#d6ebe8;
+    --amber:#b45309; --amber-soft:#f8e6cf; --green:#15803d; --green-soft:#dcf0df;
+    --red:#b4342a; --red-soft:#f7ddd9; --blue:#2155c4; --blue-soft:#dde6fb;
+    --shadow:0 1px 2px rgba(42,37,33,.05),0 10px 30px rgba(42,37,33,.07);
+    --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --radius:20px;
   }
   *{box-sizing:border-box}
-  body{margin:0; background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.55; -webkit-font-smoothing:antialiased}
-  .wrap{max-width:720px; margin:0 auto; padding:20px 18px 64px}
-  .top{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
-  .brand{display:flex; align-items:center; gap:10px}
-  .logo{font-size:30px; line-height:1}
-  .brand h1{font-size:20px; margin:0; letter-spacing:-.3px}
-  .brand p{margin:2px 0 0; font-size:12.5px; color:var(--muted)}
-  .meta{font-size:12.5px; color:var(--muted); text-align:right}
-  .meta b{color:var(--ink)}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px; margin:16px 0}
-  .kicker{display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--brand); margin:0 0 10px}
-  h2.sec{font-size:19px; margin:0 0 6px; letter-spacing:-.3px}
-  .lead{font-size:15.5px}
+  html,body{margin:0}
+  body{background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.55; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:740px; margin:0 auto; padding:0 18px 72px}
+  a{color:var(--brand)}
+  /* reveal */
+  .js .reveal{opacity:0; transform:translateY(16px)}
+  .reveal.in{opacity:1; transform:none; transition:opacity .6s ease, transform .6s ease}
+  @media (prefers-reduced-motion:reduce){ .js .reveal{opacity:1!important; transform:none!important} .steam *{animation:none!important} }
+
+  /* ===== HERO ===== */
+  .hero{position:relative; margin:0 -18px; padding:30px 18px 26px; color:#fff; overflow:hidden;
+    background:radial-gradient(130% 120% at 15% -10%, #15847a 0%, #0f6b63 42%, #0b544e 100%)}
+  .hero::after{content:""; position:absolute; inset:0; opacity:.14; pointer-events:none;
+    background-image:radial-gradient(circle at 1px 1px, #fff 1px, transparent 0); background-size:22px 22px}
+  .hero-in{position:relative; max-width:740px; margin:0 auto}
+  .brand{display:flex; align-items:center; gap:14px}
+  .logo-mark{width:52px; height:52px; flex:0 0 auto; filter:drop-shadow(0 2px 6px rgba(0,0,0,.18))}
+  .brand .wm h1{font-family:var(--serif); font-weight:600; font-size:27px; margin:0; letter-spacing:.2px}
+  .brand .wm p{margin:3px 0 0; font-size:13px; opacity:.86; letter-spacing:.2px}
+  .hero-foot{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-top:22px}
+  .cd{display:flex; align-items:center; gap:14px}
+  .cd .big{font-family:var(--serif); font-size:50px; line-height:.9; font-weight:600}
+  .cd .lbl{font-size:13px; opacity:.9; max-width:200px}
+  .cd .lbl b{font-weight:700}
+  .ed-pill{font-size:12px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.25); padding:6px 12px; border-radius:999px; white-space:nowrap}
+  .ed-pill b{font-weight:700}
+
+  /* ===== generic card ===== */
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px; margin:18px 0}
+  .kicker{display:flex; align-items:center; gap:7px; font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--brand); margin:0 0 12px}
+  h2.sec{font-family:var(--serif); font-weight:600; font-size:21px; margin:0 0 8px; letter-spacing:.2px}
   .muted{color:var(--muted)}
-  /* countdown */
-  .count{display:flex; align-items:center; gap:18px; background:linear-gradient(120deg,#0f766e,#115e59); color:#fff; border:0}
-  .count .big{font-size:52px; font-weight:800; line-height:1; letter-spacing:-1px}
-  .count .lbl{font-size:14px; opacity:.95}
-  .count .lbl b{font-weight:700}
+
   /* destaque */
-  .destaque{background:linear-gradient(180deg,var(--amber-soft),#fff7ee); border-color:#f3dcc0}
-  .destaque .txt{font-size:17px; font-weight:600}
+  .destaque{background:linear-gradient(180deg,#fbeedd,#fffaf2); border-color:#f0d9bb}
+  .destaque .txt{font-family:var(--serif); font-size:19px; line-height:1.45; color:#5a3a12}
+  .destaque .txt b{color:#8a4b0a}
+
   /* tldr */
-  .tldr{background:linear-gradient(180deg,var(--brand-soft),#eef7f5); border-color:#cfe6e2}
+  .tldr{background:linear-gradient(180deg,#d9ece9,#f1f8f6); border-color:#cbe4e0}
   .tldr ul{margin:0; padding:0; list-style:none}
-  .tldr li{display:flex; gap:10px; align-items:flex-start; padding:7px 0; font-size:14.5px}
-  .tldr li span.dot{flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:15px; box-shadow:var(--shadow)}
-  /* noticias */
-  .noticia{border-left:3px solid var(--line); padding:4px 0 14px 14px; margin-left:2px; position:relative}
+  .tldr li{display:flex; gap:12px; align-items:flex-start; padding:8px 0; font-size:15px}
+  .tldr li+li{border-top:1px dashed #cbe0dc}
+  .tldr li span.dot{flex:0 0 auto; width:30px; height:30px; border-radius:50%; background:#fff; display:grid; place-items:center; font-size:16px; box-shadow:var(--shadow)}
+
+  /* ===== TIMELINE ===== */
+  .tl-track{display:flex; gap:0; margin:6px 0 2px; overflow-x:auto; padding-bottom:6px; scrollbar-width:none}
+  .tl-track::-webkit-scrollbar{display:none}
+  .tl-node{flex:1 0 auto; min-width:74px; background:none; border:0; cursor:pointer; text-align:center; position:relative; padding:18px 6px 6px; font-family:inherit}
+  .tl-node::before{content:""; position:absolute; top:7px; left:0; right:0; height:3px; background:var(--line)}
+  .tl-node:first-child::before{left:50%} .tl-node:last-child::before{right:50%}
+  .tl-node .dotp{position:absolute; top:2px; left:50%; transform:translateX(-50%); width:13px; height:13px; border-radius:50%; background:#fff; border:3px solid var(--line); transition:.2s}
+  .tl-node .yr{font-family:var(--serif); font-size:16px; font-weight:600; color:var(--muted); transition:.2s}
+  .tl-node.done::before{background:var(--brand-soft)} .tl-node.done .dotp{border-color:var(--brand)}
+  .tl-node.here .dotp{border-color:var(--amber); background:var(--amber); box-shadow:0 0 0 4px var(--amber-soft)}
+  .tl-node.here .yr{color:var(--amber)}
+  .tl-node.active .dotp{transform:translateX(-50%) scale(1.25); border-color:var(--brand); background:var(--brand)}
+  .tl-node.active .yr{color:var(--ink)}
+  .tl-here{display:block; font-size:9.5px; font-weight:800; letter-spacing:.06em; color:var(--amber); text-transform:uppercase; margin-top:2px}
+  .tl-info{margin-top:14px; background:#faf6ee; border:1px solid var(--line); border-radius:14px; padding:14px 16px; min-height:64px}
+  .tl-info h4{margin:0 0 4px; font-size:15px} .tl-info p{margin:0; font-size:14px; color:#4b4238}
+
+  /* ===== noticias ===== */
+  .filters{display:flex; gap:8px; margin:0 0 14px; flex-wrap:wrap}
+  .fbtn{font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); cursor:pointer}
+  .fbtn.on{background:var(--brand); color:#fff; border-color:var(--brand)}
+  .noticia{border-left:3px solid var(--line); padding:3px 0 16px 15px; margin-left:2px}
   .noticia:last-child{padding-bottom:0}
-  .noticia .head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:3px}
-  .tag{font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; padding:2px 8px; border-radius:999px}
+  .noticia .head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px}
+  .tag{font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:2px 9px; border-radius:999px}
   .tag.ac{background:var(--green-soft); color:var(--green)} .tag.vem{background:var(--blue-soft); color:var(--blue)}
-  .noticia .dt{font-size:12px; color:var(--muted); font-weight:600}
-  .noticia h3{font-size:15.5px; margin:2px 0 4px}
-  .noticia p{font-size:14px; margin:0; color:#4a4238}
+  .noticia .dt{font-size:12px; color:var(--muted); font-weight:700}
+  .noticia h3{font-size:16px; margin:2px 0 4px; font-weight:650}
+  .noticia p{font-size:14px; margin:0; color:#4b4238}
   a.src{color:var(--brand); font-size:12.5px; text-decoration:none; border-bottom:1px solid var(--brand-soft)}
   a.src:hover{border-color:var(--brand)}
+
   /* mudancas */
-  .mud{border:1px solid var(--line); border-radius:14px; padding:14px 16px; margin-top:12px; background:#fff}
-  .mud .st{display:inline-block; font-size:10.5px; font-weight:800; text-transform:uppercase; letter-spacing:.05em; padding:2px 9px; border-radius:999px; margin-bottom:7px}
+  .mud{border:1px solid var(--line); border-radius:16px; padding:16px 18px; margin-top:14px; background:#fff}
+  .mud .st{display:inline-block; font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; padding:3px 10px; border-radius:999px; margin-bottom:8px}
   .st.vale{background:var(--green-soft); color:var(--green)} .st.vem{background:var(--blue-soft); color:var(--blue)} .st.def{background:var(--amber-soft); color:var(--amber)}
-  .mud h3{font-size:16px; margin:0 0 7px}
+  .mud h3{font-size:16.5px; margin:0 0 8px; font-weight:650}
   .mud h3 .quando{font-size:12.5px; color:var(--muted); font-weight:600}
   .mud ul{margin:0; padding-left:18px}
-  .mud li{font-size:14px; margin:4px 0}
-  .mud .aten{margin-top:9px; font-size:13.5px; background:#fdf6ec; border-radius:10px; padding:9px 11px; border-left:3px solid var(--amber)}
+  .mud li{font-size:14px; margin:5px 0}
+  .mud .aten{margin-top:10px; font-size:13.5px; background:#fdf5ea; border-radius:11px; padding:10px 12px; border-left:3px solid var(--amber)}
   .mud .aten b{color:var(--amber)}
+
   /* fique esperto */
-  .esperto .row{display:flex; gap:12px; align-items:flex-start; padding:11px 0; border-bottom:1px solid var(--line)}
+  .esperto .row{display:flex; gap:14px; align-items:flex-start; padding:12px 0; border-bottom:1px solid var(--line)}
   .esperto .row:last-child{border-bottom:0}
-  .esperto .when{flex:0 0 auto; width:92px; font-weight:800; font-size:13.5px}
+  .esperto .when{flex:0 0 auto; width:94px; font-weight:800; font-size:13.5px; font-family:var(--serif)}
   .esperto .when.alto{color:var(--red)} .esperto .when.medio{color:var(--amber)}
   .esperto .what{font-size:14px}
-  /* num */
-  .num{display:flex; align-items:center; gap:16px; background:linear-gradient(180deg,var(--amber-soft),#fff5ea); border-color:#f3dcc0}
-  .num .val{font-size:40px; font-weight:800; letter-spacing:-1px; color:var(--amber)}
+
+  /* num + gloss */
+  .num{display:flex; align-items:center; gap:18px; background:linear-gradient(180deg,#f7e6cf,#fff7ec); border-color:#f0d9bb}
+  .num .val{font-family:var(--serif); font-size:44px; font-weight:700; color:var(--amber)}
   .num .leg{font-size:14.5px}
-  /* gloss */
-  .gloss .term{font-weight:800; font-size:16px} .gloss .def{font-size:14.5px; margin-top:3px}
+  .gloss{background:linear-gradient(180deg,#f1ece2,#fffdf9)}
+  .gloss .term{font-family:var(--serif); font-weight:600; font-size:17px} .gloss .def{font-size:14.5px; margin-top:4px}
+
   /* sim */
   .sim label{display:block; font-size:13px; color:var(--muted); margin-bottom:6px}
-  .sim input[type=number]{width:100%; font-size:17px; padding:11px 13px; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--ink)}
+  .sim input[type=number]{width:100%; font-size:17px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink)}
   .sim input:focus{outline:2px solid var(--brand-soft); border-color:var(--brand)}
   .simout{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px}
-  .simout .box{background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px; text-align:center}
+  .simout .box{background:#fff; border:1px solid var(--line); border-radius:13px; padding:13px; text-align:center}
   .simout .box .t{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em}
-  .simout .box .v{font-size:19px; font-weight:800; margin-top:3px}
+  .simout .box .v{font-family:var(--serif); font-size:21px; font-weight:600; margin-top:4px}
   .simout .cbs .v{color:var(--brand)} .simout .ibs .v{color:var(--amber)} .simout .tot .v{color:var(--ink)}
-  .note{font-size:12.5px; color:var(--muted); margin-top:10px; background:#faf5ec; border-radius:10px; padding:9px 11px}
-  /* destinatarios */
+  .note{font-size:12.5px; color:var(--muted); margin-top:12px; background:#faf5ec; border-radius:11px; padding:10px 12px}
+
+  /* dest */
   .dest .inrow{display:flex; gap:8px; margin:10px 0}
-  .dest input[type=email]{flex:1; font-size:14.5px; padding:11px 13px; border:1px solid var(--line); border-radius:11px; background:#fff; color:var(--ink)}
+  .dest input[type=email]{flex:1; font-size:14.5px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--ink)}
   .dest input:focus{outline:2px solid var(--brand-soft); border-color:var(--brand)}
   .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:4px}
   .chip{display:inline-flex; align-items:center; gap:7px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 10px 6px 12px; font-size:13.5px}
   .chip button{border:0; background:#eee8dd; width:18px; height:18px; border-radius:50%; cursor:pointer; font-size:12px; line-height:1; color:var(--muted)}
   .chip button:hover{background:var(--red-soft); color:var(--red)}
   .empty{font-size:13px; color:var(--muted); margin-top:4px}
-  /* btns */
   .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; justify-content:center}
   .btn{appearance:none; border:0; cursor:pointer; font-size:14.5px; font-weight:600; padding:13px 18px; border-radius:12px; text-decoration:none; display:inline-flex; align-items:center; gap:8px}
-  .btn.primary{background:var(--brand); color:#fff} .btn.primary:hover{background:#0b5e57}
+  .btn.primary{background:var(--brand); color:#fff} .btn.primary:hover{background:var(--brand-d)}
   .btn.ghost{background:#fff; color:var(--brand); border:1px solid var(--brand-soft)} .btn.ghost:hover{border-color:var(--brand)}
   .btn.sm{padding:11px 14px; font-size:14px}
   .copied{font-size:13px; color:var(--green); font-weight:600; margin-top:10px; text-align:center; display:none}
   .copied.show{display:block}
-  /* arquivo */
-  .arch a{display:block; padding:9px 0; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:14px}
+
+  /* arquivo + footer */
+  .arch a{display:block; padding:10px 0; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; font-size:14px}
   .arch a:last-child{border-bottom:0}
   .arch a:hover{color:var(--brand)} .arch .dt{color:var(--muted); font-size:12.5px}
-  footer{text-align:center; font-size:12px; color:var(--muted); margin-top:30px; line-height:1.7}
-  @media (max-width:560px){ .simout{grid-template-columns:1fr} .count .big{font-size:42px} .esperto .when{width:78px} }
+  footer{text-align:center; font-size:12px; color:var(--muted); margin-top:34px; line-height:1.8}
+  footer .fmark{font-family:var(--serif); color:var(--ink); font-size:14px}
+
+  @media (max-width:560px){
+    .simout{grid-template-columns:1fr} .cd .big{font-size:42px}
+    .esperto .when{width:80px} .brand .wm h1{font-size:23px}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <div class="top">
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="hero-in">
     <div class="brand">
-      <div class="logo">☕</div>
-      <div>
+      <svg class="logo-mark" viewBox="0 0 64 64" aria-label="Café com Reforma">
+        <g class="steam" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".7">
+          <path class="s1" d="M23 17 C19 13 27 10 23 5"/>
+          <path class="s2" d="M32 17 C28 13 36 10 32 5"/>
+          <path class="s3" d="M41 17 C37 13 45 10 41 5"/>
+        </g>
+        <ellipse cx="29" cy="24" rx="15" ry="3" fill="#ffffff" opacity=".9"/>
+        <path d="M14 24 H44 V31 A15 15 0 0 1 14 31 Z" fill="#ffffff"/>
+        <path d="M44 27 q9 1 9 7 q0 6 -9 7" fill="none" stroke="#ffffff" stroke-width="3"/>
+        <path d="M13 50 H47" stroke="#f3c38a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M23 36 q6 4 12 0" fill="none" stroke="#0f6b63" stroke-width="2.2" stroke-linecap="round" opacity=".5"/>
+      </svg>
+      <div class="wm">
         <h1>Café com Reforma</h1>
-        <p>seu radar diário da reforma tributária — em tempo real, sem juridiquês</p>
+        <p>Radar diário da Reforma Tributária — sem juridiquês</p>
       </div>
     </div>
-    <div class="meta">
-      <div>Edição <b id="m-num"></b></div>
-      <div id="m-data"></div>
+    <div class="hero-foot">
+      <div class="cd">
+        <div class="big" id="cd-num">—</div>
+        <div class="lbl" id="cd-lbl">calculando…</div>
+      </div>
+      <div class="ed-pill">Edição <b id="m-num"></b> · <span id="m-data"></span></div>
     </div>
   </div>
+</header>
 
-  <!-- CONTAGEM REGRESSIVA -->
-  <div class="card count">
-    <div class="big" id="cd-num">—</div>
-    <div class="lbl" id="cd-lbl">calculando...</div>
-  </div>
+<div class="wrap">
 
   <!-- DESTAQUE -->
-  <div class="card destaque">
+  <div class="card destaque reveal">
     <p class="kicker">🗞️ Destaque do dia</p>
     <div class="txt" id="destaque"></div>
   </div>
 
   <!-- EM 10 SEGUNDOS -->
-  <div class="card tldr">
+  <div class="card tldr reveal">
     <p class="kicker">⏱️ Em 10 segundos</p>
     <ul id="tldr"></ul>
   </div>
 
-  <!-- NO RADAR (noticias) -->
-  <div class="card">
+  <!-- LINHA DO TEMPO -->
+  <div class="card reveal">
+    <p class="kicker">🗺️ A reforma de 2025 a 2033</p>
+    <h2 class="sec">Onde estamos nessa transição</h2>
+    <p class="muted" style="font-size:13.5px;margin:0 0 6px">Toque em um ano para ver o que acontece nele.</p>
+    <div class="tl-track" id="tl-track"></div>
+    <div class="tl-info" id="tl-info"></div>
+  </div>
+
+  <!-- NO RADAR -->
+  <div class="card reveal">
     <p class="kicker">📰 No radar — o que rolou e o que vem aí</p>
+    <div class="filters" id="filters">
+      <button class="fbtn on" data-f="tudo">Tudo</button>
+      <button class="fbtn" data-f="aconteceu">✅ Aconteceu</button>
+      <button class="fbtn" data-f="vem">🔜 Vem aí</button>
+    </div>
     <div id="noticias"></div>
   </div>
 
-  <!-- MUDANCAS-CHAVE -->
-  <div class="card">
+  <!-- MUDANÇAS-CHAVE -->
+  <div class="card reveal">
     <p class="kicker">🔑 Mudanças-chave — os pontos que importam</p>
     <div id="mudancas"></div>
   </div>
 
   <!-- FIQUE ESPERTO -->
-  <div class="card esperto" style="background:linear-gradient(180deg,#fdeeee,#fffdf9);border-color:#f0cccc">
+  <div class="card esperto reveal" style="background:linear-gradient(180deg,#fbe7e2,#fffdf9);border-color:#f0cfc8">
     <p class="kicker" style="color:var(--red)">🚨 Fique esperto — prazos e alertas</p>
     <div id="esperto"></div>
   </div>
 
-  <!-- NUMERO DO DIA -->
-  <div class="card num">
+  <!-- NÚMERO DO DIA -->
+  <div class="card num reveal">
     <div class="val" id="num-val"></div>
     <div class="leg"><p class="kicker" style="margin-bottom:4px">🔢 Número do dia</p><span id="num-leg"></span></div>
   </div>
 
   <!-- PALAVRA DO DIA -->
-  <div class="card gloss" style="background:linear-gradient(180deg,#f3eee4,#fffdf9);border-color:#e7ded0">
+  <div class="card gloss reveal">
     <p class="kicker">🔤 Palavra do dia</p>
     <div class="term" id="gloss-termo"></div>
     <div class="def" id="gloss-def"></div>
   </div>
 
   <!-- SIMULADOR -->
-  <div class="card sim">
+  <div class="card sim reveal">
     <p class="kicker">🧮 Simulador rápido</p>
     <h2 class="sec">IBS e CBS numa nota em 2026 (fase de teste)</h2>
     <label for="sim-in">Valor da operação (R$)</label>
@@ -191,8 +266,8 @@
     <div class="note">💡 Em 2026 é só <b>destaque</b> na nota (sem recolher). A cobrança de verdade da CBS começa em <b>1º/01/2027</b>.</div>
   </div>
 
-  <!-- ENVIAR -->
-  <div class="card dest" id="card-envio" style="display:none;background:linear-gradient(180deg,#eef7f5,#fffdf9);border-color:#cfe6e2">
+  <!-- ENVIAR (oculto; aparece só no link #envio) -->
+  <div class="card dest" id="card-envio" style="display:none;background:linear-gradient(180deg,#e4f1ee,#fffdf9);border-color:#cbe4e0">
     <p class="kicker">📧 Enviar pro time</p>
     <h2 class="sec">Seus destinatários</h2>
     <p class="muted" style="font-size:13.5px;margin-top:0">Cadastre os e-mails dos colegas (ficam salvos só no seu navegador). <b>Para o e-mail com o botão clicável</b>, use <b>Copiar</b> e cole num e-mail novo do Gmail/Outlook.</p>
@@ -202,7 +277,6 @@
     </div>
     <div class="chips" id="dest-chips"></div>
     <div class="empty" id="dest-empty">Nenhum destinatário ainda. Adicione acima.</div>
-
     <div class="actions">
       <button class="btn primary" id="btn-copy">📋 Copiar e-mail (com botão)</button>
       <a class="btn ghost" id="btn-mailto" href="#">✉️ Abrir e-mail simples (texto)</a>
@@ -212,17 +286,24 @@
   </div>
 
   <!-- ARQUIVO -->
-  <div class="card arch">
+  <div class="card arch reveal">
     <p class="kicker">🗂️ Edições anteriores</p>
     <div id="arch-list"></div>
     <p class="muted empty" id="arch-empty" style="margin:6px 0 0">As edições dos próximos dias aparecem aqui automaticamente.</p>
   </div>
 
   <footer>
-    <div><b>Café com Reforma ☕</b> — boletim interno, feito pra todo mundo entender.</div>
-    <div>Conteúdo informativo e educativo; não substitui orientação técnica formal.</div>
+    <div class="fmark">Café com Reforma ☕</div>
+    <div>Boletim interno · conteúdo informativo e educativo, não substitui orientação técnica formal.</div>
   </footer>
 </div>
+
+<style>
+@keyframes steam{0%{opacity:.15;transform:translateY(2px)}50%{opacity:.75}100%{opacity:.15;transform:translateY(-4px)}}
+.steam .s1{animation:steam 3.2s ease-in-out infinite}
+.steam .s2{animation:steam 3.2s ease-in-out .5s infinite}
+.steam .s3{animation:steam 3.2s ease-in-out 1s infinite}
+</style>
 
 <script>
 /* ===========================================================
@@ -323,6 +404,16 @@ const EDICOES = [
 }
 ];
 
+/* Linha do tempo (fatos estáveis da transição) */
+const TIMELINE = [
+  {ano:"2025", tit:"As leis", txt:"A LC 214/2025 institui o IVA Dual (IBS + CBS). É a base legal de toda a reforma."},
+  {ano:"2026", tit:"Ano de teste", txt:"A nota já destaca CBS 0,9% e IBS 0,1% — só para calibrar sistemas, sem recolhimento. É onde estamos agora.", aqui:true},
+  {ano:"2027", tit:"Começa pra valer", txt:"A CBS passa a ser cobrada no lugar de PIS/Cofins. O IPI vai a zero (exceto Zona Franca) e o Imposto Seletivo entra. O IBS segue em teste."},
+  {ano:"2028", tit:"Transição", txt:"IBS e CBS convivem com os tributos antigos, que começam a ser reduzidos de forma escalonada."},
+  {ano:"29–32", tit:"Subida gradual", txt:"O IBS sobe aos poucos enquanto ICMS e ISS caem na mesma medida, ano após ano."},
+  {ano:"2033", tit:"Novo sistema", txt:"Fim da transição: ficam só IBS + CBS + Imposto Seletivo. ICMS e ISS são extintos."}
+];
+
 /* ===================== RENDER ===================== */
 const ed = EDICOES[0];
 const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -334,24 +425,51 @@ $('destaque').innerHTML = ed.destaque;
 
 /* contagem regressiva */
 (function(){
-  const alvo = new Date(DATA_CBS).getTime();
-  const dias = Math.ceil((alvo - Date.now())/86400000);
-  if(dias > 0){ $('cd-num').textContent = dias; $('cd-lbl').innerHTML = "dia(s) para a <b>CBS começar a ser cobrada</b> (1º/01/2027)"; }
-  else { $('cd-num').textContent = "🚀"; $('cd-lbl').innerHTML = "A <b>CBS já está em vigor</b> — estamos na nova era tributária."; }
+  const dias = Math.ceil((new Date(DATA_CBS).getTime() - Date.now())/86400000);
+  if(dias > 0){ $('cd-num').textContent = dias; $('cd-lbl').innerHTML = "dias para a <b>CBS começar a ser cobrada</b> (1º/01/2027)"; }
+  else { $('cd-num').textContent = "🚀"; $('cd-lbl').innerHTML = "A <b>CBS já está em vigor</b> — nova era tributária."; }
 })();
 
 /* tldr */
 ed.tldr.forEach(i=>{ const li=document.createElement('li'); li.innerHTML=`<span class="dot">${i.e}</span><span>${i.t}</span>`; $('tldr').appendChild(li); });
 
-/* noticias */
-ed.noticias.forEach(n=>{
-  const d=document.createElement('div'); d.className='noticia';
-  const tag = n.tag==='aconteceu' ? '<span class="tag ac">aconteceu</span>' : '<span class="tag vem">vem aí</span>';
-  d.innerHTML = `<div class="head">${tag}<span class="dt">${n.data}</span></div>
-    <h3>${n.titulo}</h3><p>${n.resumo}</p>
-    ${n.fonte?`<p style="margin:7px 0 0"><a class="src" href="${n.fonte}" target="_blank" rel="noopener">ver a fonte ↗</a></p>`:''}`;
-  $('noticias').appendChild(d);
-});
+/* timeline */
+(function(){
+  const track=$('tl-track'), info=$('tl-info');
+  let activeIdx = TIMELINE.findIndex(t=>t.aqui); if(activeIdx<0) activeIdx=0;
+  function show(idx){
+    [...track.children].forEach((c,i)=>c.classList.toggle('active', i===idx));
+    const t=TIMELINE[idx];
+    info.innerHTML = `<h4>${t.ano} — ${t.tit}</h4><p>${t.txt}</p>`;
+  }
+  TIMELINE.forEach((t,i)=>{
+    const b=document.createElement('button'); b.className='tl-node';
+    if(t.aqui) b.classList.add('here'); if(i<activeIdx) b.classList.add('done');
+    b.innerHTML = `<span class="dotp"></span><span class="yr">${t.ano}</span>${t.aqui?'<span class="tl-here">você está aqui</span>':''}`;
+    b.onclick=()=>show(i);
+    track.appendChild(b);
+  });
+  show(activeIdx);
+})();
+
+/* noticias + filtro */
+(function(){
+  const box=$('noticias');
+  ed.noticias.forEach(n=>{
+    const d=document.createElement('div'); d.className='noticia'; d.dataset.tag=n.tag;
+    const tag = n.tag==='aconteceu' ? '<span class="tag ac">aconteceu</span>' : '<span class="tag vem">vem aí</span>';
+    d.innerHTML = `<div class="head">${tag}<span class="dt">${n.data}</span></div>
+      <h3>${n.titulo}</h3><p>${n.resumo}</p>
+      ${n.fonte?`<p style="margin:7px 0 0"><a class="src" href="${n.fonte}" target="_blank" rel="noopener">ver a fonte ↗</a></p>`:''}`;
+    box.appendChild(d);
+  });
+  $('filters').addEventListener('click', ev=>{
+    const b=ev.target.closest('.fbtn'); if(!b) return;
+    [...$('filters').children].forEach(c=>c.classList.toggle('on', c===b));
+    const f=b.dataset.f;
+    [...box.children].forEach(c=>{ c.style.display = (f==='tudo'||c.dataset.tag===f) ? '' : 'none'; });
+  });
+})();
 
 /* mudancas */
 const stLabel = {vale:'já vale', vem:'vem aí', def:'em definição'};
@@ -405,22 +523,22 @@ $('dest-add').onclick=()=>{
 $('dest-in').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('dest-add').click(); }});
 
 /* ====== e-mail do dia ====== */
-function link(){ return SHARE_URL || window.location.href.split('#')[0]; }
+function link(){ return SHARE_URL || window.location.href.split('#')[0].split('?')[0]; }
 function assunto(){ return `Café com Reforma ☕ #${String(ed.numero).padStart(3,'0')} — ${ed.data.split('-').reverse().join('/')}`; }
 function emailHTML(){
   const l=link();
   return `
 <div style="font-family:Arial,Helvetica,sans-serif;background:#f1ede6;padding:24px">
   <div style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e7ded0">
-    <div style="background:#0f766e;background:linear-gradient(120deg,#0f766e,#115e59);padding:22px 24px;color:#ffffff">
+    <div style="background:#0f6b63;background:linear-gradient(120deg,#15847a,#0b544e);padding:22px 24px;color:#ffffff">
       <div style="font-size:24px;font-weight:bold">☕ Café com Reforma</div>
       <div style="font-size:13px;opacity:.9;margin-top:2px">Radar diário da Reforma Tributária</div>
     </div>
     <div style="padding:26px 24px;text-align:center">
-      <div style="display:inline-block;background:#d7ecea;color:#0f766e;font-size:12px;font-weight:bold;padding:4px 12px;border-radius:999px">Edição #${String(ed.numero).padStart(3,'0')} · ${ed.data.split('-').reverse().join('/')}</div>
+      <div style="display:inline-block;background:#d6ebe8;color:#0f6b63;font-size:12px;font-weight:bold;padding:4px 12px;border-radius:999px">Edição #${String(ed.numero).padStart(3,'0')} · ${ed.data.split('-').reverse().join('/')}</div>
       <p style="font-size:18px;color:#2b2621;margin:16px 0 8px;font-weight:bold">A edição de hoje já está no ar ☀️</p>
       <p style="font-size:14.5px;color:#555555;margin:0 auto 24px;max-width:440px">${ed.destaque}</p>
-      <table role="presentation" cellspacing="0" cellpadding="0" align="center" style="margin:0 auto"><tr><td bgcolor="#0f766e" style="background-color:#0f766e;border-radius:12px"><a href="${l}" style="display:inline-block;padding:14px 34px;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none">👉 Abrir o Radar de hoje</a></td></tr></table>
+      <table role="presentation" cellspacing="0" cellpadding="0" align="center" style="margin:0 auto"><tr><td bgcolor="#0f6b63" style="background-color:#0f6b63;border-radius:12px"><a href="${l}" style="display:inline-block;padding:14px 34px;color:#ffffff;font-size:16px;font-weight:bold;text-decoration:none">👉 Abrir o Radar de hoje</a></td></tr></table>
       <p style="font-size:12px;color:#8a8275;margin:24px 0 0">Notícias, mudanças-chave e prazos — tudo no site, sempre atualizado.</p>
     </div>
   </div>
@@ -446,7 +564,7 @@ $('btn-copy').onclick=async()=>{
 };
 renderDest(); updateMailto();
 /* painel de envio aparece só no link de admin (com #envio ou ?envio); colegas não veem */
-(function(){ var f=(location.search+location.hash).toLowerCase(); if(f.indexOf('envio')>-1||f.indexOf('admin')>-1){ var c=document.getElementById('card-envio'); if(c) c.style.display=''; } })();
+(function(){ var f=(location.search+location.hash).toLowerCase(); if(f.indexOf('envio')>-1||f.indexOf('admin')>-1){ var c=$('card-envio'); if(c) c.style.display=''; } })();
 
 /* arquivo */
 const ant=EDICOES.slice(1);
@@ -455,6 +573,16 @@ if(ant.length){ $('arch-empty').style.display='none';
     el.innerHTML=`<b>#${String(a.numero).padStart(3,'0')}</b> — ${a.destaque? a.destaque.replace(/<[^>]+>/g,'').slice(0,70)+'…' : 'edição'} <span class="dt">· ${a.dataLabel}</span>`;
     el.onclick=ev=>ev.preventDefault(); $('arch-list').appendChild(el); });
 }
+
+/* revelar ao rolar (sutil) */
+(function(){
+  const els=[...document.querySelectorAll('.reveal')];
+  const reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window)){ els.forEach(e=>e.classList.add('in')); return; }
+  const io=new IntersectionObserver((ents)=>{ ents.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, {threshold:.12});
+  els.forEach(e=>io.observe(e));
+  setTimeout(()=>els.forEach(e=>e.classList.add('in')), 2500); // segurança
+})();
 </script>
 </body>
 </html>
