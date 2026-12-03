@@ -146,6 +146,9 @@
   .simout .box .v{font-family:var(--serif);font-size:21px;font-weight:600;margin-top:4px}
   .simout .cbs .v{color:var(--blue)} .simout .ibs .v{color:var(--brown)} .simout .tot .v{color:var(--ink)}
   .note{font-size:12.5px;color:var(--muted);margin-top:12px;background:#faf5ec;border-radius:11px;padding:10px 12px}
+  .simtabs{display:flex;gap:8px;margin:12px 0 2px}
+  .stab{font-size:13px;font-weight:600;padding:7px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+  .stab.on{background:var(--brown);color:#fff;border-color:var(--brown)}
 
   /* fontes */
   .fontes a{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}
@@ -329,16 +332,20 @@
     <div class="card sim reveal">
       <div class="section-head">
         <svg class="emb" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 6 h22 v37 l-3.7 -3 -3.7 3 -3.6 -3 -3.7 3 -3.6 -3 -3.7 3 Z" fill="#fff" stroke="#1d4e89" stroke-width="2.2"/><line x1="18" y1="16" x2="30" y2="16" stroke="#c9d6e6" stroke-width="2.4" stroke-linecap="round"/><line x1="18" y1="23" x2="30" y2="23" stroke="#c9d6e6" stroke-width="2.4" stroke-linecap="round"/><text x="24" y="37" text-anchor="middle" font-family="Georgia,serif" font-size="12" font-weight="bold" fill="#7a5234">R$</text></svg>
-        <div><p class="kicker" style="margin:0"><span class="ic" data-ic="calc"></span>Simulador rápido</p><h2 class="sec" style="margin:2px 0 0">IBS e CBS numa nota em 2026 (fase de teste)</h2></div>
+        <div><p class="kicker" style="margin:0"><span class="ic" data-ic="calc"></span>Simulador rápido</p><h2 class="sec" style="margin:2px 0 0">IBS e CBS numa nota fiscal</h2></div>
       </div>
       <label for="sim-in">Valor da operação (R$)</label>
       <input id="sim-in" type="number" inputmode="decimal" value="1000">
-      <div class="simout">
-        <div class="box cbs"><div class="t">CBS · 0,9%</div><div class="v" id="o-cbs">R$ 9,00</div></div>
-        <div class="box ibs"><div class="t">IBS · 0,1%</div><div class="v" id="o-ibs">R$ 1,00</div></div>
-        <div class="box tot"><div class="t">Destaque total</div><div class="v" id="o-tot">R$ 10,00</div></div>
+      <div class="simtabs" id="simtabs">
+        <button class="stab on" data-m="2026">2026 · teste</button>
+        <button class="stab" data-m="2027">2027 · estimado</button>
       </div>
-      <div class="note">💡 Em 2026 é só <b>destaque</b> na nota (sem recolher). A cobrança de verdade da CBS começa em <b>1º/01/2027</b>.</div>
+      <div class="simout">
+        <div class="box cbs"><div class="t" id="l-cbs">CBS · 0,9%</div><div class="v" id="o-cbs">R$ 9,00</div></div>
+        <div class="box ibs"><div class="t" id="l-ibs">IBS · 0,1%</div><div class="v" id="o-ibs">R$ 1,00</div></div>
+        <div class="box tot"><div class="t" id="l-tot">Destaque total</div><div class="v" id="o-tot">R$ 10,00</div></div>
+      </div>
+      <div class="note" id="sim-note">💡 Em 2026 é só <b>destaque</b> na nota (sem recolher). A cobrança de verdade da CBS começa em <b>1º/01/2027</b>.</div>
     </div>
   </div>
 </section>
@@ -635,12 +642,26 @@ $('gloss-termo').textContent = ed.gloss.termo; $('gloss-def').textContent = ed.g
   if(!list.children.length) list.innerHTML='<p class="muted" style="font-size:13.5px;margin:0">Sem links nesta edição.</p>';
 })();
 
-/* simulador */
+/* simulador (2026 teste / 2027 estimado) */
+const MODES={
+  '2026':{cbs:0.009, ibs:0.001, lc:'CBS · 0,9%', li:'IBS · 0,1%', lt:'Destaque total',
+    note:'💡 Em 2026 é só <b>destaque</b> na nota (sem recolher). A cobrança de verdade da CBS começa em <b>1º/01/2027</b>.'},
+  '2027':{cbs:0.112, ibs:0.001, lc:'CBS · 11,20%', li:'IBS · 0,10%', lt:'Total na nota',
+    note:'💡 Valores <b>estimados</b> para 2027: a CBS passa a ser <b>cobrada</b> (~11,20%, no lugar de PIS/Cofins) e o IBS segue em <b>teste</b> (0,10%). A alíquota final é definida pelo Senado até 15/12.'}
+};
+let simMode='2026';
 const inp=$('sim-in');
-function calcSim(){ const v=parseFloat(String(inp.value).replace(/\./g,'').replace(',','.'))||0;
-  const cbs=v*0.009, ibs=v*0.001;
-  $('o-cbs').textContent=brl(cbs); $('o-ibs').textContent=brl(ibs); $('o-tot').textContent=brl(cbs+ibs); }
-inp.addEventListener('input',calcSim); calcSim();
+function calcSim(){
+  const m=MODES[simMode];
+  const v=parseFloat(String(inp.value).replace(/\./g,'').replace(',','.'))||0;
+  const cbs=v*m.cbs, ibs=v*m.ibs;
+  $('o-cbs').textContent=brl(cbs); $('o-ibs').textContent=brl(ibs); $('o-tot').textContent=brl(cbs+ibs);
+  $('l-cbs').textContent=m.lc; $('l-ibs').textContent=m.li; $('l-tot').textContent=m.lt; $('sim-note').innerHTML=m.note;
+}
+inp.addEventListener('input',calcSim);
+$('simtabs').addEventListener('click',ev=>{ const b=ev.target.closest('.stab'); if(!b) return;
+  simMode=b.dataset.m; [...$('simtabs').children].forEach(c=>c.classList.toggle('on',c===b)); calcSim(); });
+calcSim();
 
 /* ====== destinatarios (localStorage) ====== */
 const LS_KEY='cafe_reforma_dest';
