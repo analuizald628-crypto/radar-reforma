@@ -195,7 +195,7 @@
   <div class="card dest" id="card-envio" style="display:none;background:linear-gradient(180deg,#eef7f5,#fffdf9);border-color:#cfe6e2">
     <p class="kicker">📧 Enviar pro time</p>
     <h2 class="sec">Seus destinatários</h2>
-    <p class="muted" style="font-size:13.5px;margin-top:0">Cadastre os e-mails dos colegas (ficam salvos só no seu navegador). O botão “Abrir no e-mail” já preenche os destinatários.</p>
+    <p class="muted" style="font-size:13.5px;margin-top:0">Cadastre os e-mails dos colegas (ficam salvos só no seu navegador). <b>Para o e-mail com o botão clicável</b>, use <b>Copiar</b> e cole num e-mail novo do Gmail/Outlook.</p>
     <div class="inrow">
       <input id="dest-in" type="email" placeholder="colega@empresa.com" />
       <button class="btn primary sm" id="dest-add">+ Adicionar</button>
@@ -204,10 +204,11 @@
     <div class="empty" id="dest-empty">Nenhum destinatário ainda. Adicione acima.</div>
 
     <div class="actions">
-      <button class="btn primary" id="btn-copy">📋 Copiar e-mail de hoje</button>
-      <a class="btn ghost" id="btn-mailto" href="#">✉️ Abrir no meu e-mail</a>
+      <button class="btn primary" id="btn-copy">📋 Copiar e-mail (com botão)</button>
+      <a class="btn ghost" id="btn-mailto" href="#">✉️ Abrir e-mail simples (texto)</a>
     </div>
-    <div class="copied" id="copied">✅ Copiado! Cole no corpo do e-mail e envie.</div>
+    <div class="copied" id="copied">✅ Copiado! Cole num e-mail novo do Gmail/Outlook e envie — o botão vai junto.</div>
+    <p class="muted" style="font-size:12px;margin-top:10px;text-align:center">O “e-mail simples” leva só o link em texto — limitação do próprio e-mail (mailto não aceita botão).</p>
   </div>
 
   <!-- ARQUIVO -->
