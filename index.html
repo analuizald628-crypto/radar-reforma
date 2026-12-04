@@ -459,6 +459,68 @@ const DATA_CBS = "2027-01-01T00:00:00-03:00"; // virada da cobrança da CBS
 const EDICOES = [
 /*__NOVA_EDICAO_AQUI__*/
 {
+  numero: 2,
+  data: "2026-12-04",
+  dataLabel: "sexta-feira, 4 de dezembro de 2026",
+  destaque: "Dia mais tranquilo na reforma, mas com dois ponteiros correndo: as <b>cooperativas</b> ganharam prazo até <b>15/12</b> (por decisão judicial) para optar pelo regime específico, e o <b>Senado</b> acelera para fechar a alíquota da CBS de 2027 — o relator quer votar já em <b>9/12</b>.",
+  tldr: [
+    {e:"🤝", t:"<b>Cooperativas</b> têm até <b>15/12/2026</b> para optar pelo regime específico do IBS/CBS (prazo esticado por decisão judicial); efeitos valem em 2027."},
+    {e:"🗳️", t:"O relator <b>Eduardo Braga</b> prevê votar a alíquota de referência da CBS até <b>9/12</b> — o prazo final é 15/12."},
+    {e:"📋", t:"A Receita confirma: o pacote de ajustes (Decreto 13.194 + <b>Resolução CG-IBS nº 23</b>) organiza regras, mas <b>não cria tributo nem aumenta a carga</b>."}
+  ],
+  noticias: [
+    {data:"04/12", tag:"aconteceu", titulo:"Cooperativas ganham mais prazo para escolher o regime específico",
+     resumo:"Receita e Comitê Gestor informam que, por decisão judicial, a opção das sociedades cooperativas pelo regime específico do IBS e da CBS vale até 15/12/2026 (a tela do sistema ainda mostra 30/11). Até agora são 5.173 opções registradas.",
+     fonte:"https://fenacon.org.br/reforma-tributaria/receita-federal-e-cgibs-prorrogam-ate-15-de-dezembro-prazo-para-opcao-de-cooperativas-pelo-regime-especifico-do-ibs-e-da-cbs/"},
+    {data:"01/12", tag:"vem", titulo:"Senado deve fechar a alíquota da CBS de 2027 até 9/12",
+     resumo:"O relator Eduardo Braga (MDB-AM) prevê concluir a votação da alíquota de referência da CBS na CAE até 9 de dezembro, antes do prazo final de 15/12. A base é a estimativa de 11,3% do TCU, que ele quer revisar.",
+     fonte:"https://brasilemfolhas.com.br/2026/12/senado-preve-aprovar-aliquota-da-cbs-ate-9-de-dezembro/"},
+    {data:"02/12", tag:"aconteceu", titulo:"Receita e CG-IBS detalham o pacote que ajusta os regulamentos",
+     resumo:"Nota oficial explica que o Decreto 13.194/2026 (CBS) e a Resolução CG-IBS nº 23/2026 (IBS) aperfeiçoam regras de brindes, doações, correção de notas, DeRE, setor imobiliário e cooperativas — sem criar tributo nem elevar a carga.",
+     fonte:"https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/mf-e-cgibs-aperfeicoam-regulamento-da-cbs-e-do-ibs-para-ampliar-seguranca-juridica-e-facilitar-implementacao-da-reforma-tributaria"},
+    {data:"03/12", tag:"aconteceu", titulo:"Mercado de olho no fiscal: dólar sobe e Bolsa recua",
+     resumo:"Em dia tenso com o debate do pacote fiscal, o dólar fechou perto de R$ 5,69 e o Ibovespa caiu 1,11%, aos 170.703 pontos — pano de fundo que também pesa na discussão da reforma.",
+     fonte:"https://www.cnnbrasil.com.br/economia/money/mercado/mercado-financeiro-ibovespa-dolar-3-dezembro-2026/"}
+  ],
+  mudancas: [
+    {status:"vem", quando:"até 15/12/2026", titulo:"Cooperativas: prazo para optar pelo regime específico",
+     fonte:"https://fenacon.org.br/reforma-tributaria/receita-federal-e-cgibs-prorrogam-ate-15-de-dezembro-prazo-para-opcao-de-cooperativas-pelo-regime-especifico-do-ibs-e-da-cbs/",
+     pontos:[
+       "A opção é feita no Portal de Serviços da Receita (Negócios → Regimes de Tributação → Outros Regimes → Enviar Arquivos de Dados).",
+       "Além de formalizar a opção, a cooperativa precisa enviar a relação de associados, com identificação e data de admissão de cada um.",
+       "A escolha passa a valer no ano-calendário de 2027."
+     ],
+     aten:"O sistema (versão 2) ainda exibe 30/11, mas o prazo que vale, por decisão judicial, é 15/12/2026. Quem ainda não concluiu tem essa janela para regularizar."},
+    {status:"vale", quando:"desde 2/12/2026", titulo:"Resolução CG-IBS nº 23/2026 ajusta o regulamento do IBS",
+     fonte:"https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/mf-e-cgibs-aperfeicoam-regulamento-da-cbs-e-do-ibs-para-ampliar-seguranca-juridica-e-facilitar-implementacao-da-reforma-tributaria",
+     pontos:[
+       "É a companheira, do lado do IBS, do Decreto 13.194/2026 (que mexeu na CBS).",
+       "Organiza pontos de brindes e doações, correção de documentos fiscais, DeRE, serviços financeiros, produtor rural, imobiliário e Zona Franca de Manaus.",
+       "Créditos de estoque de abertura passam a exigir memória de cálculo individualizada e documentação comprobatória."
+     ],
+     aten:"A Receita frisa que o pacote dá segurança jurídica e facilita a implementação — não cria tributo novo nem aumenta a carga."}
+  ],
+  esperto: [
+    {quando:"09/12/2026", nivel:"alto", texto:"<b>Previsão do relator</b> para votar a alíquota de referência da CBS na CAE do Senado."},
+    {quando:"15/12/2026", nivel:"alto", texto:"Prazo final do Senado para a alíquota da CBS <b>e</b> último dia para as cooperativas optarem pelo regime específico."},
+    {quando:"~15/12/2026", nivel:"medio", texto:"Folha de novembro: eSocial e DCTFWeb costumam fechar por volta do dia 15 — confira o calendário da sua empresa para não atrasar INSS/FGTS."}
+  ],
+  num: { val:"11,03%–11,42%", leg:"é a faixa que a <b>IFI</b> (Instituição Fiscal Independente) projeta para a alíquota da CBS de 2027, em torno dos 11,3% calculados pelo TCU. O número final sai no Senado.",
+    fonte:"https://brasilemfolhas.com.br/2026/12/senado-preve-aprovar-aliquota-da-cbs-ate-9-de-dezembro/" },
+  gloss: { termo:"Alíquota de referência",
+    def:"É o percentual padrão que o Senado fixa para a CBS (e depois para o IBS), servindo de base quando uma lei não define outra alíquota. A resolução ainda prevê revisão periódica conforme a arrecadação real." },
+  mercado: { data:"03/12", itens:[
+      {rotulo:"Selic (meta)", valor:"13,75% a.a.", obs:"mantida desde nov/26"},
+      {rotulo:"Dólar", valor:"R$ 5,69", obs:"fechamento 03/12"},
+      {rotulo:"Ibovespa", valor:"170.703 pts", obs:"-1,11% em 03/12"}
+    ],
+    fonte:"https://www.cnnbrasil.com.br/economia/money/mercado/mercado-financeiro-ibovespa-dolar-3-dezembro-2026/" },
+  curiosidade: { titulo:"O IVA brasileiro vem com “cashback”",
+    texto:"Diferente da maioria dos países, o modelo brasileiro de IVA (IBS/CBS) prevê devolução de parte do imposto para famílias de baixa renda — o chamado cashback. A ideia é deixar o sistema menos injusto com quem ganha menos, já que todo mundo paga a mesma alíquota no consumo." },
+  dica: { titulo:"Guarde a memória de cálculo dos créditos de estoque",
+    texto:"Com os ajustes dos regulamentos, os créditos sobre o estoque de abertura passam a exigir memória de cálculo individualizada e documentação que comprove cada item. Organize essa papelada agora — é o tipo de coisa que o Fisco pode pedir depois." }
+},
+{
   numero: 1,
   data: "2026-12-03",
   dataLabel: "quarta-feira, 3 de dezembro de 2026",
