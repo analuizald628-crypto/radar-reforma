@@ -459,6 +459,62 @@ const DATA_CBS = "2027-01-01T00:00:00-03:00"; // virada da cobrança da CBS
 const EDICOES = [
 /*__NOVA_EDICAO_AQUI__*/
 {
+  numero: 3,
+  data: "2026-12-07",
+  dataLabel: "segunda-feira, 7 de dezembro de 2026",
+  destaque: "Semana começa mais tranquila na reforma, mas com dois ponteiros correndo: entrou em vigor o <b>Programa Nacional de Conformidade Tributária</b>, que livra de multa quem erra de <b>boa-fé</b> nas obrigações do IBS/CBS em 2027, e a <b>CAE</b> do Senado marcou para <b>terça (8/12)</b> a análise do cálculo do TCU (<b>11,3%</b>) para a alíquota da CBS — o número final é fixado até <b>15/12</b>.",
+  tldr: [
+    {e:"🛡️", t:"Entrou em vigor o <b>Programa Nacional de Conformidade Tributária</b>: quem agir de <b>boa-fé</b> não leva multa por erro em obrigação acessória do IBS/CBS em 2027."},
+    {e:"🗳️", t:"A <b>CAE</b> analisa na <b>terça (8/12)</b> o cálculo do TCU (<b>11,3%</b>) para a alíquota de referência da CBS; o Senado fixa o número por resolução até <b>15/12</b>."},
+    {e:"📅", t:"Dias mais calmos na reforma, porém cheios de prazo: cooperativas e alíquota da CBS (<b>15/12</b>) e o <b>DAS do Simples</b> de novembro (20/12)."}
+  ],
+  noticias: [
+    {data:"02/12", tag:"aconteceu", titulo:"Programa de Conformidade protege quem age de boa-fé de multas em 2027",
+     resumo:"Publicado no DOU, o Ato Conjunto RFB/CG-IBS nº 9/2026 criou o Programa Nacional de Conformidade Tributária: o contribuinte que, diante de dúvida real e sem orientação do Fisco, adotar interpretação com fundamento técnico não será multado por descumprir obrigação acessória do IBS/CBS. A adesão é automática.",
+     fonte:"https://portaldori.com.br/2026/12/03/receita-federal-e-cgibs-regulamentam-programa-nacional-de-conformidade-tributaria-para-2027-e-protegem-contribuinte-de-boa-fe-nas-obrigacoes-acessorias-do-ibs-e-da-cbs/"},
+    {data:"04/12", tag:"vem", titulo:"CAE analisa na terça (8/12) o cálculo do TCU para a alíquota da CBS",
+     resumo:"A Comissão de Assuntos Econômicos do Senado colocou como 1º item da pauta de 8/12 (às 10h) o exame do cálculo do TCU: 11,3% de alíquota de referência da CBS para 2027 (com redutor de 44,16% para compras públicas). O Senado tem até 15/12 para fixar o número por resolução.",
+     fonte:"https://www12.senado.leg.br/noticias/materias/2026/12/04/calculo-da-aliquota-da-cbs-e-emprestimos-externos-estao-na-pauta-da-cae"},
+    {data:"05/12", tag:"aconteceu", titulo:"Falta pouco e muitas empresas ainda correm para se adaptar a 2027",
+     resumo:"Levantamentos apontam que boa parte das empresas está atrasada na preparação para o IBS e a CBS, que passam a ser cobrados em 2027 — o que exige acertar sistemas, cadastros e processos fiscais ainda neste fim de ano.",
+     fonte:"https://ncnews.com.br/2026/12/05/reforma-tributaria-2027-atraso-empresas-adaptacao/"},
+    {data:"04/12", tag:"aconteceu", titulo:"Dólar acima de R$ 5,70 e Bolsa na 4ª queda seguida",
+     resumo:"No último pregão antes do fim de semana, o dólar fechou acima de R$ 5,70 (alta de 3,5% na semana) e o Ibovespa recuou aos 170,6 mil pontos — cenário fiscal e externo seguem no radar, pano de fundo que também pesa na reforma.",
+     fonte:"https://www.otempo.com.br/economia/2026/12/4/dolar-fecha-acima-de-r-5-70-e-sobe-3-5-na-semana"}
+  ],
+  mudancas: [
+    {status:"vale", quando:"desde 2/12/2026, até 31/12/2027", titulo:"Programa Nacional de Conformidade Tributária (Ato Conjunto RFB/CG-IBS nº 9/2026)",
+     fonte:"https://portaldori.com.br/2026/12/03/receita-federal-e-cgibs-regulamentam-programa-nacional-de-conformidade-tributaria-para-2027-e-protegem-contribuinte-de-boa-fe-nas-obrigacoes-acessorias-do-ibs-e-da-cbs/",
+     pontos:[
+       "Adesão automática: todos os contribuintes do IBS e da CBS participam; só fica de fora quem declarar que não quer.",
+       "Protege de multa por descumprir obrigação acessória quem, diante de dúvida real e sem orientação do Fisco, adotou interpretação com fundamento técnico e de boa-fé.",
+       "Requisitos (valem todos juntos): a dúvida era relevante e sem regra à época; a interpretação tinha base técnica; não houve intenção de omitir informação ou de pagar imposto a menos; e nada foi escondido do Fisco.",
+       "As comunicações do Fisco geradas por cruzamento de dados não são início de fiscalização — dá para se autorregularizar antes.",
+       "A proteção é só para a obrigação acessória (declarar/informar), não para o tributo devido."
+     ],
+     aten:"Vale desde a publicação (DOU de 2/12/2026) e vigora até 31/12/2027, primeiro ano de cobrança efetiva do IBS e da CBS. Guardar a fundamentação técnica das suas interpretações é o que garante a proteção."}
+  ],
+  esperto: [
+    {quando:"08/12/2026", nivel:"alto", texto:"A <b>CAE</b> do Senado analisa o cálculo do TCU (11,3%) para a alíquota de referência da CBS — primeiro item da pauta, às 10h."},
+    {quando:"15/12/2026", nivel:"alto", texto:"Prazo final do Senado para fixar a alíquota da CBS por resolução <b>e</b> último dia para as cooperativas optarem pelo regime específico do IBS/CBS."},
+    {quando:"20/12/2026", nivel:"medio", texto:"Vencimento do <b>DAS do Simples Nacional</b> (competência nov/2026); a folha de novembro (eSocial/DCTFWeb) costuma fechar por volta do dia 15 — confira o calendário da sua empresa (INSS/FGTS)."}
+  ],
+  num: { val:"11,3468%", leg:"é a alíquota de referência da CBS para 2027 calculada pelo <b>TCU</b> (Acórdão 2.933/2026), que arredonda para 11,3%. A CAE analisa o cálculo em 8/12 e o Senado fixa o número final por resolução até 15/12.",
+    fonte:"https://www12.senado.leg.br/noticias/materias/2026/12/04/calculo-da-aliquota-da-cbs-e-emprestimos-externos-estao-na-pauta-da-cae" },
+  gloss: { termo:"Obrigação acessória",
+    def:"São os deveres de informar e declarar que acompanham o tributo — emitir nota, enviar declarações, prestar informações ao Fisco. Não é o imposto em si, mas deixar de cumprir gera multa. É justamente nesse campo que o novo Programa de Conformidade dá proteção a quem erra de boa-fé." },
+  mercado: { data:"04/12", itens:[
+      {rotulo:"Selic (meta)", valor:"13,75% a.a.", obs:"mantida desde nov/26"},
+      {rotulo:"Dólar", valor:"R$ 5,71", obs:"fechamento 04/12 (+3,5% na semana)"},
+      {rotulo:"Ibovespa", valor:"~170,6 mil pts", obs:"4ª queda seguida em 04/12"}
+    ],
+    fonte:"https://www.otempo.com.br/economia/2026/12/4/dolar-fecha-acima-de-r-5-70-e-sobe-3-5-na-semana" },
+  curiosidade: { titulo:"O imposto sobre a barba",
+    texto:"Em 1698, o czar russo Pedro, o Grande, criou um imposto sobre a barba para empurrar os homens a se barbearem, como na Europa Ocidental. Quem pagava ganhava uma moedinha de licença para continuar barbudo. Prova de que, quando o assunto é arrecadar, a criatividade dos governos é antiga." },
+  dica: { titulo:"Documente suas dúvidas sobre o IBS/CBS",
+    texto:"Com o novo Programa de Conformidade, agir de boa-fé pode livrar de multa em 2027 — mas só vale se você conseguir mostrar que havia dúvida real e que sua interpretação tinha fundamento técnico. Guarde pareceres, prints das regras vigentes à época e a memória de como decidiu lançar cada operação." }
+},
+{
   numero: 2,
   data: "2026-12-04",
   dataLabel: "sexta-feira, 4 de dezembro de 2026",
