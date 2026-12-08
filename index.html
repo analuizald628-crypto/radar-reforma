@@ -472,6 +472,59 @@ const DATA_CBS = "2027-01-01T00:00:00-03:00"; // virada da cobrança da CBS
 const EDICOES = [
 /*__NOVA_EDICAO_AQUI__*/
 {
+  numero: 4,
+  data: "2026-12-08",
+  dataLabel: "terça-feira, 8 de dezembro de 2026",
+  destaque: "Dia decisivo no Senado: a <b>CAE</b> examina nesta terça (às 10h) o cálculo do <b>TCU</b> que fixou a alíquota de referência da <b>CBS</b> em <b>11,3%</b> para 2027 — e, por um desconto previsto em lei, a alíquota-padrão do primeiro ano começaria em <b>11,2%</b>. Em paralelo, cresce a pressão para adiar a reforma: o caso está no <b>STF</b> com o ministro Toffoli, que deu prazo às autoridades.",
+  tldr: [
+    {e:"🗳️", t:"A <b>CAE</b> analisa hoje (8/12, às 10h) os <b>11,3468%</b> calculados pelo TCU (arredondados para 11,3%) como alíquota de referência da CBS; o Senado fixa o número por resolução até <b>15/12</b>."},
+    {e:"✂️", t:"Por um desconto de 0,1 ponto previsto em lei para 2027 e 2028, a <b>alíquota-padrão</b> da CBS no primeiro ano ficaria em <b>11,2%</b>, mesmo com a referência em 11,3%."},
+    {e:"⚖️", t:"No <b>STF</b>, o ministro Toffoli analisa um pedido para adiar a nova fase da reforma e deu 5 dias para as autoridades se manifestarem; confederações alegam que faltam regras e sistemas."}
+  ],
+  noticias: [
+    {data:"08/12", tag:"vem", titulo:"CAE examina nesta terça o cálculo do TCU para a alíquota da CBS",
+     resumo:"A Comissão de Assuntos Econômicos do Senado colocou como 1º item da pauta de 8/12 (às 10h) o exame do cálculo do TCU, que fixou a alíquota de referência da CBS em 11,3468% (arredondada para 11,3%). O relator é Eduardo Braga e o Senado tem até 15/12 para fixar o percentual por resolução.",
+     fonte:"https://www.migalhas.com.br/quentes/470018/aliquota-da-cbs-para-2027-esta-na-pauta-da-cae-do-senado-nesta-terca"},
+    {data:"07/12", tag:"vem", titulo:"STF analisa pedido para adiar a nova fase da reforma; Toffoli dá 5 dias",
+     resumo:"Enquanto o Senado fecha a alíquota, o STF examina um pedido para adiar o início da cobrança. Confederações do agro, comércio e transporte alegam que faltam regras e sistemas e pedem que o prazo de 90 dias antes da cobrança só comece a contar da publicação da resolução do Senado. O relator, ministro Dias Toffoli, deu 5 dias corridos para as autoridades se manifestarem (AGU e PGR têm 3 dias cada em seguida).",
+     fonte:"https://www.migalhas.com.br/quentes/470018/aliquota-da-cbs-para-2027-esta-na-pauta-da-cae-do-senado-nesta-terca"},
+    {data:"07/12", tag:"aconteceu", titulo:"Governo anuncia pacote fiscal e mercado recua",
+     resumo:"O governo apresentou um pacote de ajuste fiscal com economia estimada de R$ 78,4 bilhões em 2027 (R$ 297,8 bi até 2030): mais tributos sobre bancos e produtores rurais, uma Cide sobre grandes empresas de tecnologia e corte de 30% em emendas e fundos partidário e eleitoral. No pregão, a Bolsa caiu 0,83% e o dólar recuou a R$ 5,69.",
+     fonte:"https://brasilinovador.com.br/b3-registra-queda-de-083-no-ibovespa-apos-pacote-fiscal-e-dolar-recua-a-r-569-no-fechamento/"}
+  ],
+  mudancas: [
+    {status:"vem", quando:"definição até 15/12/2026, efeitos em 2027", titulo:"Alíquota de referência da CBS para 2027 (em definição no Senado)",
+     fonte:"https://www.migalhas.com.br/quentes/470018/aliquota-da-cbs-para-2027-esta-na-pauta-da-cae-do-senado-nesta-terca",
+     pontos:[
+       "O TCU calculou a alíquota de referência da CBS em 11,3468%, que a lei complementar manda arredondar para 11,3%.",
+       "Há um desconto de 0,1 ponto previsto em lei para 2027 e 2028: com a referência em 11,3%, a alíquota-padrão da CBS no primeiro ano ficaria em 11,2%.",
+       "O TCU também calculou um redutor de 44,2% da CBS nas compras feitas pela administração pública direta, autarquias e fundações (incluindo importações desses órgãos).",
+       "A CAE analisa o cálculo em 8/12 (10h); o Senado precisa fixar os percentuais por resolução até 15/12."
+     ],
+     aten:"Em 2026 a CBS rodou em teste (alíquota de 0,9%); a partir de 1º/1/2027 ela passa a ser cobrada valendo, com alíquota cheia pela primeira vez — por isso o número precisa estar fechado. O IBS segue na fase de transição. O percentual final sai do Senado: acompanhe a resolução."}
+  ],
+  esperto: [
+    {quando:"08/12/2026", nivel:"alto", texto:"A <b>CAE</b> do Senado examina o cálculo do TCU (11,3%) para a alíquota da CBS — 1º item da pauta, às 10h."},
+    {quando:"15/12/2026", nivel:"alto", texto:"Prazo final do Senado para fixar por resolução a alíquota da CBS <b>e</b> último dia para as cooperativas optarem pelo regime específico do IBS/CBS."},
+    {quando:"20/12/2026", nivel:"medio", texto:"Vencimento do <b>DAS do Simples Nacional</b> (competência nov/2026). A folha de novembro (eSocial/DCTFWeb) costuma fechar por volta do dia 15 — confira INSS/FGTS da sua empresa."}
+  ],
+  num: { val:"11,2%", leg:"seria a <b>alíquota-padrão da CBS em 2027</b> caso o Senado fixe a referência em 11,3%: a lei prevê um desconto de 0,1 ponto na CBS em 2027 e 2028. O número final é decidido por resolução até 15/12.",
+    fonte:"https://www.migalhas.com.br/quentes/470018/aliquota-da-cbs-para-2027-esta-na-pauta-da-cae-do-senado-nesta-terca" },
+  gloss: { termo:"Alíquota de referência x alíquota-padrão",
+    def:"A alíquota de referência é o percentual-base que o Senado fixa por resolução (os 11,3% calculados pelo TCU para a CBS). A alíquota-padrão é a que de fato incide na maioria das operações — em 2027 e 2028 ela fica 0,1 ponto abaixo da referência, por desconto previsto em lei. Por isso uma referência de 11,3% vira uma CBS padrão de 11,2% no primeiro ano." },
+  mercado: { data:"07/12", itens:[
+      {rotulo:"Selic (meta)", valor:"13,75% a.a.", obs:"mantida desde nov/26"},
+      {rotulo:"IPCA (12 meses)", valor:"4,64%", obs:"prévia IPCA-15 de nov/26, div. 26/11"},
+      {rotulo:"Dólar", valor:"R$ 5,69", obs:"fechamento 07/12 (-0,30%)"},
+      {rotulo:"Ibovespa", valor:"168.867 pts", obs:"-0,83% em 07/12"}
+    ],
+    fonte:"https://brasilinovador.com.br/b3-registra-queda-de-083-no-ibovespa-apos-pacote-fiscal-e-dolar-recua-a-r-569-no-fechamento/" },
+  curiosidade: { titulo:"O imposto sobre as janelas",
+    texto:"Na Inglaterra a partir de 1696, cobrava-se imposto conforme o número de janelas da casa — quanto mais janelas, maior a conta. Resultado: muita gente tapou as janelas com tijolos para pagar menos, e há prédios antigos até hoje com janelas 'cegas'. É a prova de que todo tributo mal desenhado acaba mudando o comportamento das pessoas." },
+  dica: { titulo:"Não feche preços de 2027 com alíquota 'chutada'",
+    texto:"Com a CBS passando a ser cobrada valendo em 2027, o percentual que o Senado fixar (em torno de 11,2%) entra direto na formação de preço e no cálculo de créditos. Evite fechar tabela de preços e contratos de 2027 com número estimado: espere a resolução do Senado (até 15/12) e já deixe seu ERP parametrizado para testar os dois cenários." }
+},
+{
   numero: 3,
   data: "2026-12-07",
   dataLabel: "segunda-feira, 7 de dezembro de 2026",
