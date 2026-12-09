@@ -472,6 +472,61 @@ const DATA_CBS = "2027-01-01T00:00:00-03:00"; // virada da cobrança da CBS
 const EDICOES = [
 /*__NOVA_EDICAO_AQUI__*/
 {
+  numero: 5,
+  data: "2026-12-09",
+  dataLabel: "quarta-feira, 9 de dezembro de 2026",
+  destaque: "Quarta-feira de negociação no Senado: a <b>CAE</b> deve votar hoje, às <b>12h</b>, a alíquota de referência da <b>CBS</b> para 2027, depois de o relator <b>Eduardo Braga</b> adiar a votação de terça a pedido da Fazenda. O relator quer derrubar os <b>11,3%</b> calculados pelo TCU para <b>cerca de 10%</b>, enquanto o governo defende os 11,3% — os dois lados dizem estar 'aproximando posições', mas ainda sem acordo fechado. O prazo final é <b>15/12</b>.",
+  tldr: [
+    {e:"🤝", t:"A <b>CAE vota hoje (9/12, 12h)</b> a alíquota de referência da CBS, após reunião do relator com a Fazenda; os lados falam em avanço, mas <b>ainda sem acordo fechado</b>."},
+    {e:"✂️", t:"O relator <b>Eduardo Braga</b> quer reduzir a CBS dos <b>11,3%</b> do TCU para <b>cerca de 10%</b>; o governo defende 11,3% (com tributação média efetiva estimada em 8,5%)."},
+    {e:"📊", t:"O nó é o <b>hiato de conformidade</b> (perda com sonegação): o TCU usou 15,9%; Braga aposta em sonegação menor e quer revisar a alíquota a cada trimestre em 2027."}
+  ],
+  noticias: [
+    {data:"09/12", tag:"vem", titulo:"CAE vota nesta quarta a alíquota da CBS após negociação com o governo",
+     resumo:"A Comissão de Assuntos Econômicos marcou para as 12h desta quarta (9/12) a votação da alíquota de referência da CBS, que substitui PIS e Cofins a partir de 1º/1/2027. Na véspera, o relator Eduardo Braga (MDB-AM) se reuniu em seu gabinete com o ministro da Fazenda, Dario Durigan, e senadores governistas. Durigan disse que o governo está 'chegando a entendimentos comuns' com o relator, mas os dois lados admitem que ainda não há acordo fechado.",
+     fonte:"https://www.tribunadosertao.com.br/financas/2026/12/09/1040281-reforma-tributaria-comissao-do-senado-analisa-aliquota-da-cbs-apos-negociacoes"},
+    {data:"08/12", tag:"aconteceu", titulo:"CAE adia votação a pedido da Fazenda; Braga pede mais 24 horas",
+     resumo:"A votação estava na pauta de terça (8/12), mas foi adiada para quarta a pedido do relator, que atendeu a um apelo do ministro da Fazenda. Braga afirmou que 'ainda estamos ajustando alguns fundamentos que entendemos corretos junto à Receita Federal e ao Ministério da Fazenda'. O presidente da CAE, Renan Calheiros, acatou o adiamento de 24 horas.",
+     fonte:"https://www.infomoney.com.br/politica/cae-do-senado-adia-votacao-de-analise-da-aliquota-referencia-da-cbs/"},
+    {data:"08/12", tag:"aconteceu", titulo:"Entidades pressionam por alíquota menor; CNI defende 10%",
+     resumo:"O centro da disputa é o 'hiato de conformidade' — a parcela da arrecadação perdida com sonegação e inadimplência. O TCU usou 15,9% nesse cálculo; estudos da Fazenda já previram entre 10% e 15%, o que levaria a CBS a algo entre 8% e 9,3%. A CNI defende 10% (o que, segundo a entidade, evitaria aumento de cerca de R$ 50 bilhões na carga) e a CNT, entre 9,3% e 9,5%.",
+     fonte:"https://www.tribunadosertao.com.br/financas/2026/12/08/1039588-reforma-tributaria-comissao-do-senado-adia-para-quarta-feira-votacao-de-aliquota-da-cbs-relator-contesta-os-113-do-tcu"},
+    {data:"08/12", tag:"aconteceu", titulo:"Bolsa tem 6ª queda seguida e dólar fica acima de R$ 5,70",
+     resumo:"Com o pacote fiscal e o cenário externo no radar, o Ibovespa fechou a terça aos 167.726 pontos (-0,68%), na sexta sessão seguida de queda, e o dólar à vista subiu 0,58%, a R$ 5,72. É o pano de fundo econômico em que a reforma avança.",
+     fonte:"https://www.moneytimes.com.br/tempo-real-ibovespa-8-12-26-lils-davs/"}
+  ],
+  mudancas: [
+    {status:"vem", quando:"votação em 9/12; definição até 15/12/2026, efeitos em 2027", titulo:"Alíquota de referência da CBS para 2027 (em votação no Senado)",
+     fonte:"https://www.tribunadosertao.com.br/financas/2026/12/09/1040281-reforma-tributaria-comissao-do-senado-analisa-aliquota-da-cbs-apos-negociacoes",
+     pontos:[
+       "O TCU calculou a alíquota de referência da CBS em 11,3%; o relator Eduardo Braga quer reduzir para cerca de 10%.",
+       "A divergência está no 'hiato de conformidade' (perda com sonegação): o TCU adotou 15,9% e, quanto menor esse hiato, menor a alíquota necessária.",
+       "Braga quer medir o hiato a cada trimestre, com prestação de contas ao Senado, e revisar a alíquota ao longo de 2027.",
+       "A proposta é um projeto de resolução: aprovada na CAE, vai ao plenário. Se nada for decidido até 15/12, passam a valer os 11,3% do TCU."
+     ],
+     aten:"A partir de 1º/1/2027 a CBS passa a ser cobrada valendo (em 2026 rodou em teste, a 0,9%). O número final ainda pode mudar no plenário — acompanhe a resolução do Senado. Nada é definitivo até a publicação."}
+  ],
+  esperto: [
+    {quando:"09/12/2026", nivel:"alto", texto:"A <b>CAE</b> do Senado vota hoje (12h) a alíquota de referência da CBS; se aprovada, segue para o plenário do Senado."},
+    {quando:"15/12/2026", nivel:"alto", texto:"Prazo final do Senado para fixar a alíquota da CBS por resolução <b>e</b> último dia para as cooperativas optarem pelo regime específico do IBS/CBS."},
+    {quando:"20/12/2026", nivel:"medio", texto:"Vencimento do <b>DAS do Simples Nacional</b> (competência nov/2026). A folha de novembro (eSocial/DCTFWeb, INSS e FGTS) costuma fechar por volta do dia 15 — confira o calendário da sua empresa."}
+  ],
+  num: { val:"10%", leg:"é a alíquota que o relator <b>Eduardo Braga</b> quer fixar para a CBS em 2027, contra os <b>11,3%</b> calculados pelo TCU. A diferença está na projeção de sonegação (o 'hiato de conformidade'); o número final sai da votação no Senado até 15/12.",
+    fonte:"https://www.tribunadosertao.com.br/financas/2026/12/09/1040281-reforma-tributaria-comissao-do-senado-analisa-aliquota-da-cbs-apos-negociacoes" },
+  gloss: { termo:"Hiato de conformidade",
+    def:"É a parte do imposto que deixa de ser arrecadada por causa de sonegação, inadimplência e erros — a diferença entre o que deveria entrar e o que de fato entra. No cálculo da CBS, quanto maior o hiato presumido, maior precisa ser a alíquota para arrecadar o mesmo valor. Por isso Braga discute o número: o TCU usou 15,9%, e uma aposta de sonegação menor derrubaria a alíquota." },
+  mercado: { data:"08/12", itens:[
+      {rotulo:"Selic (meta)", valor:"13,75% a.a.", obs:"mantida desde nov/26"},
+      {rotulo:"Dólar", valor:"R$ 5,72", obs:"fechamento 08/12 (+0,58%)"},
+      {rotulo:"Ibovespa", valor:"167.726 pts", obs:"-0,68% em 08/12 (6ª queda seguida)"}
+    ],
+    fonte:"https://www.moneytimes.com.br/tempo-real-ibovespa-8-12-26-lils-davs/" },
+  curiosidade: { titulo:"O imposto que 'não tem cheiro'",
+    texto:"No século 1, o imperador romano Vespasiano taxou a urina recolhida nos banheiros públicos — usada na época para curtir couro e lavar roupas. Quando o filho reclamou do nojo, ele teria mostrado uma moeda e perguntado se ela fedia: nasceu aí a expressão 'Pecunia non olet', o dinheiro não tem cheiro. Até hoje é o lembrete de que o Fisco dá um jeito de tributar quase tudo." },
+  dica: { titulo:"Deixe seu ERP pronto para os dois cenários da CBS",
+    texto:"Enquanto o Senado não bate o martelo (até 15/12), a alíquota da CBS de 2027 pode sair em torno de 10% ou de 11,3%. Em vez de 'chutar' um número na formação de preço e no cálculo de crédito, parametrize seu sistema para simular os dois percentuais e só publique tabelas e contratos de 2027 depois da resolução. Aproveite para revisar cadastros e as regras de emissão de documentos fiscais, que foram ajustadas no novo regulamento." }
+},
+{
   numero: 4,
   data: "2026-12-08",
   dataLabel: "terça-feira, 8 de dezembro de 2026",
