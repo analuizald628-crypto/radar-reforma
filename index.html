@@ -472,6 +472,61 @@ const DATA_CBS = "2027-01-01T00:00:00-03:00"; // virada da cobrança da CBS
 const EDICOES = [
 /*__NOVA_EDICAO_AQUI__*/
 {
+  numero: 6,
+  data: "2026-12-10",
+  dataLabel: "quinta-feira, 10 de dezembro de 2026",
+  destaque: "Saiu o número: o <b>Senado</b> aprovou na quarta (9/12), na <b>CAE</b> e no <b>plenário</b> no mesmo dia, a alíquota de referência da <b>CBS</b> em <b>10,5%</b> para 2027 — abaixo dos <b>11,3%</b> calculados pelo TCU. Com um desconto de 0,1 ponto previsto em lei, a <b>alíquota-padrão</b> da CBS no primeiro ano fica em <b>10,4%</b>. O texto segue para promulgação, e a CBS passa a ser cobrada valendo a partir de <b>1º/1/2027</b>.",
+  tldr: [
+    {e:"✅", t:"O <b>Senado fixou a CBS em 10,5%</b> para 2027 (referência), 0,8 ponto abaixo dos 11,3% do TCU; aprovada na CAE e no plenário em 9/12 e segue para promulgação."},
+    {e:"🏷️", t:"A <b>alíquota-padrão</b> da CBS em 2027 fica em <b>10,4%</b> (0,1 ponto a menos que a referência, para compensar o IBS, que roda a 0,1% nesse começo)."},
+    {e:"🏦", t:"Fora da reforma, o <b>Copom</b> manteve a <b>Selic em 13,75%</b> na última reunião do ano (9/12): a CBS entra em cena num ambiente de juro ainda alto."}
+  ],
+  noticias: [
+    {data:"09/12", tag:"aconteceu", titulo:"Senado fixa a alíquota de referência da CBS em 10,5% para 2027",
+     resumo:"Em um único dia, a Comissão de Assuntos Econômicos (CAE) aprovou o parecer do relator Eduardo Braga e o plenário do Senado referendou o número: a alíquota de referência da CBS em 2027 será de 10,5%, 0,8 ponto abaixo dos 11,3% calculados pelo TCU. O texto (projeto de resolução) segue para promulgação. A CBS substitui PIS e Cofins a partir de 1º/1/2027.",
+     fonte:"https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027"},
+    {data:"09/12", tag:"aconteceu", titulo:"Com desconto previsto em lei, alíquota-padrão da CBS fica em 10,4% no 1º ano",
+     resumo:"A referência é 10,5%, mas a alíquota que de fato incide na maioria das operações em 2027 será de 10,4%: a lei prevê reduzir a CBS em 0,1 ponto em 2027 e 2028 para compensar o IBS, que roda a 0,1% nesse começo. Para chegar a 10,5%, o Senado usou um 'hiato de conformidade' de 12,5% (o TCU adotara 15,9%) e estimou a arrecadação da CBS em R$ 636,8 bilhões em 2027.",
+     fonte:"https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027"},
+    {data:"09/12", tag:"aconteceu", titulo:"Copom mantém a Selic em 13,75% na última reunião do ano",
+     resumo:"O Comitê de Política Monetária do Banco Central manteve a taxa básica de juros em 13,75% ao ano pela segunda reunião seguida, encerrando 2026. Nos EUA, o Fed subiu os juros em 0,25 ponto, para a faixa de 4% a 4,25%. No pregão, o Ibovespa teve a primeira alta de dezembro e o dólar recuou. É o pano de fundo econômico em que a CBS entra em vigor.",
+     fonte:"https://www.suno.com.br/noticias/copom-mantem-selic-dezembro-2026/"},
+    {data:"02/12", tag:"aconteceu", titulo:"Fazenda e CG-IBS ajustam o regulamento da CBS e do IBS",
+     resumo:"Decreto e resolução do Comitê Gestor aperfeiçoaram pontos operacionais dos regulamentos: correção de documentos fiscais, emissão de notas, regras para brindes e doações, produtor rural, setor imobiliário, cooperativas e Zona Franca de Manaus. O objetivo é dar segurança jurídica e preparar os sistemas para 2027; segundo o governo, não há renúncia de receita.",
+     fonte:"https://www.gov.br/fazenda/pt-br/assuntos/noticias/2026/dezembro/fazenda-e-cgibs-aperfeicoam-regulamento-da-cbs-e-do-ibs-para-facilitar-implementacao-da-reforma-tributaria"}
+  ],
+  mudancas: [
+    {status:"def", quando:"fixada em 9/12/2026; cobrança a partir de 1º/1/2027", titulo:"Alíquota de referência da CBS para 2027: 10,5% (definida pelo Senado)",
+     fonte:"https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027",
+     pontos:[
+       "A alíquota de referência da CBS em 2027 foi fixada em 10,5%, contra os 11,3% que o TCU havia calculado.",
+       "A alíquota-padrão (a que incide na maioria das operações) fica em 10,4% em 2027, por um desconto de 0,1 ponto previsto em lei para compensar o IBS.",
+       "O cálculo usou hiato de conformidade de 12,5% (o TCU usara 15,9%) e um redutor de 39,7% para compras da administração pública (o TCU calculara 44,2%).",
+       "Segundo o relator, fixar a CBS em 10,5% deixa uma margem de 16 pontos para o IBS, ante o teto de referência de 26,5% usado na reforma."
+     ],
+     aten:"Em 2026 a CBS rodou em teste (0,9%); a partir de 1º/1/2027 ela passa a ser cobrada valendo, no lugar de PIS e Cofins. O texto segue para promulgação — trate o número como definitivo só depois de publicada a resolução. O IBS continua na transição (0,1% em 2027)."}
+  ],
+  esperto: [
+    {quando:"15/12/2026", nivel:"alto", texto:"Último dia para as <b>cooperativas</b> optarem pelo regime específico do IBS/CBS (prazo esticado por decisão judicial); a escolha vale para 2027."},
+    {quando:"20/12/2026", nivel:"medio", texto:"Vencimento do <b>DAS do Simples Nacional</b> (competência nov/2026). A folha de novembro (eSocial/DCTFWeb, INSS e FGTS) costuma fechar por volta do dia 15 — confira o calendário da sua empresa."},
+    {quando:"01/01/2027", nivel:"alto", texto:"Começa a <b>cobrança da CBS</b> (padrão de 10,4%) no lugar de PIS e Cofins, e o <b>IBS</b> entra na transição a 0,1%: primeiro ano de alíquota cheia da reforma."}
+  ],
+  num: { val:"10,5%", leg:"é a <b>alíquota de referência da CBS</b> fixada pelo Senado para 2027 — 0,8 ponto abaixo dos 11,3% calculados pelo TCU. Com o desconto de 0,1 ponto previsto em lei, a alíquota-padrão do primeiro ano fica em <b>10,4%</b>.",
+    fonte:"https://www12.senado.leg.br/noticias/materias/2026/12/09/senado-fixa-em-10-5-a-aliquota-de-referencia-da-cbs-novo-tributo-para-2027" },
+  gloss: { termo:"Promulgação",
+    def:"É o ato que dá existência oficial a uma norma já aprovada pelo Legislativo: atesta-se que ela foi aprovada e manda-se publicá-la. No caso da CBS, o Senado aprovou a resolução com os 10,5%; a promulgação e a publicação é que fecham o número para 2027 — por isso vale esperar a publicação antes de tratar a alíquota como definitiva." },
+  mercado: { data:"09/12", itens:[
+      {rotulo:"Selic (meta)", valor:"13,75% a.a.", obs:"mantida pelo Copom em 09/12 (última reunião do ano)"},
+      {rotulo:"Dólar", valor:"R$ 5,68", obs:"fechamento 09/12 (-0,70%)"},
+      {rotulo:"Ibovespa", valor:"168.112 pts", obs:"+0,23% em 09/12 (1ª alta do mês)"}
+    ],
+    fonte:"https://brasilinovador.com.br/b3-registra-alta-do-ibovespa-a-168-112-pontos-e-dolar-cai-070-com-decisao-de-juros-no-brasil-e-eua/" },
+  curiosidade: { titulo:"A alíquota que coube numa resolução",
+    texto:"Impostos sobre consumo costumam nascer de leis longas, mas o percentual da CBS foi fixado por um instrumento enxuto: uma resolução do Senado. A reforma separou as coisas — a lei desenha o tributo e manda o Senado fixar, ano a ano até 2033, a alíquota de referência por resolução. É um jeito de ajustar o número sem reabrir a lei inteira a cada ano." },
+  dica: { titulo:"Já dá para parametrizar o ERP com 10,4%",
+    texto:"Com a referência fixada em 10,5% e a padrão em 10,4%, você pode sair do 'chute' e parametrizar o sistema com o número provável de 2027 — mas deixe para publicar tabelas de preço e contratos depois da promulgação e publicação da resolução. Aproveite para reforçar o cadastro de produtos e as regras de emissão de notas, ajustadas no regulamento recente." }
+},
+{
   numero: 5,
   data: "2026-12-09",
   dataLabel: "quarta-feira, 9 de dezembro de 2026",
