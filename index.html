@@ -472,6 +472,59 @@ const DATA_CBS = "2027-01-01T00:00:00-03:00"; // virada da cobrança da CBS
 const EDICOES = [
 /*__NOVA_EDICAO_AQUI__*/
 {
+  numero: 8,
+  data: "2026-12-14",
+  dataLabel: "segunda-feira, 14 de dezembro de 2026",
+  destaque: "Segunda-feira mais tranquila no noticiário da reforma — e, a <b>pouco mais de duas semanas da virada</b>, isso é boa notícia: dá tempo de arrumar a casa. O número da <b>CBS</b> agora é oficial: a <b>Resolução nº 61/2026 do Senado</b> foi publicada no <b>Diário Oficial</b> na sexta (11/12), fixando a alíquota de referência em <b>10,5%</b> (padrão de <b>10,4%</b> no primeiro ano). E a <b>Receita</b> e o <b>Comitê Gestor do IBS</b> seguem detalhando setor por setor: saiu agora a regra dos <b>documentos fiscais do transporte de passageiros</b> (ônibus, rodoviário e fretamento).",
+  tldr: [
+    {e:"🏷️", t:"<b>Agora é oficial:</b> a <b>Resolução nº 61/2026</b> foi publicada no DOU (11/12) e fixa a <b>CBS de 2027</b> em <b>10,5%</b> de referência e <b>10,4%</b> de alíquota-padrão. Fim da novela do número."},
+    {e:"🚌", t:"A <b>Receita e o CG-IBS</b> regulamentaram os <b>documentos fiscais do transporte de passageiros</b> (Ato Conjunto RFB/CGIBS nº 12): como emitir nota em ônibus urbano, rodoviário e fretamento no IBS/CBS."},
+    {e:"📊", t:"Mercado na sexta (11/12): <b>Ibovespa</b> aos 165.174 pts (-0,24%, -3% na semana) e <b>dólar</b> a <b>R$ 5,75</b>. A inflação (<b>IPCA</b>) de novembro veio a 0,36%, com 12 meses em <b>4,82%</b>."}
+  ],
+  noticias: [
+    {data:"11/12", tag:"aconteceu", titulo:"Publicada no Diário Oficial a alíquota de referência da CBS: 10,5% para 2027",
+     resumo:"Saiu no Diário Oficial da União, na sexta (11/12), a Resolução nº 61/2026 do Senado, promulgada pelo presidente Davi Alcolumbre, que fixa em 10,5% a alíquota de referência da CBS para 2027. Pelas regras de transição, a alíquota-padrão que de fato incide na maioria das operações fica em 10,4% no primeiro ano. A resolução também trouxe um redutor de 39,7% para as compras da administração pública. Com a publicação, o número que vinha sendo negociado no Senado passa a ser definitivo.",
+     fonte:"https://telesintese.com.br/publicada-a-aliquota-de-referencia-da-cbs-em-105/"},
+    {data:"14/12", tag:"aconteceu", titulo:"Receita e CG-IBS regulamentam as notas fiscais do transporte de passageiros",
+     resumo:"Pelo Ato Conjunto RFB/CGIBS nº 12, de 9/12, a Receita Federal e o Comitê Gestor do IBS detalharam como ficam os documentos fiscais do transporte de passageiros por ônibus (urbano, metropolitano, rodoviário e fretamento) no IBS e na CBS. Entre os pontos: no ônibus urbano, a declaração pode ser consolidada ao fim do ciclo diário de viagens (uma NFS-e, sem nota por catraca); no rodoviário interestadual, o bilhete eletrônico (BP-e) é emitido antes da viagem, um por assento. O ato esclarece que a regra não determina reajuste automático das passagens.",
+     fonte:"https://diariodotransporte.com.br/2026/12/14/reforma-tributaria-receita-federal-e-comite-gestor-do-ibs-regulamentam-emissao-de-passagens-e-documentos-fiscais-de-onibus-urbanos-metropolitanos-rodoviarios-e-fretamento/"},
+    {data:"11/12", tag:"aconteceu", titulo:"Inflação (IPCA) sobe 0,36% em novembro e acumula 4,82% em 12 meses",
+     resumo:"O IBGE divulgou na sexta (11/12) que o IPCA, a inflação oficial, subiu 0,36% em novembro, acelerando ante outubro, pressionado principalmente pelos alimentos. No acumulado de 12 meses, a alta chega a 4,82%. É o pano de fundo econômico em que a CBS entra em vigor: juro ainda alto (Selic em 13,75%) e inflação rodando perto do teto da meta.",
+     fonte:"https://jovempan.com.br/economia/ipca-sobe-036-em-novembro-e-acumula-alta-de-482-em-12-meses/"}
+  ],
+  mudancas: [
+    {status:"vale", quando:"Ato Conjunto nº 12, de 9/12/2026; em vigor na publicação (alguns prazos só a partir de 1º/1/2028)", titulo:"Como vão funcionar as notas fiscais do transporte de passageiros no IBS/CBS",
+     fonte:"https://diariodotransporte.com.br/2026/12/14/reforma-tributaria-receita-federal-e-comite-gestor-do-ibs-regulamentam-emissao-de-passagens-e-documentos-fiscais-de-onibus-urbanos-metropolitanos-rodoviarios-e-fretamento/",
+     pontos:[
+       "O Ato Conjunto RFB/CGIBS nº 12, de 9/12/2026, regulamenta a emissão dos documentos fiscais do transporte de passageiros (ônibus urbano, metropolitano, rodoviário e fretamento) na nova tributação.",
+       "No transporte urbano, a empresa pode consolidar a declaração ao fim do ciclo diário de viagens e gerar uma única NFS-e, em vez de um documento por cobrança.",
+       "No rodoviário interestadual, o bilhete de passagem eletrônico (BP-e) é emitido antes da viagem, com o CPF do passageiro e um bilhete por assento; no fretamento contínuo, o CT-e OS pode ser emitido até o 5º dia do mês seguinte.",
+       "A regra se apoia na Lei Complementar nº 214/2025, que prevê isenção para o transporte público urbano e metropolitano e redução de 40% para o rodoviário convencional intermunicipal e interestadual."
+     ],
+     aten:"O ato entra em vigor na publicação, mas alguns prazos de cancelamento de documentos (como do CT-e OS e do BP-e) só produzem efeitos a partir de 1º/1/2028. Mesmo em operações isentas há obrigação de emitir o documento fiscal. Empresas de transporte devem ajustar os sistemas de emissão antes de 2027."}
+  ],
+  esperto: [
+    {quando:"15/12/2026", nivel:"alto", texto:"Último dia para as <b>cooperativas</b> optarem pelo regime específico do IBS/CBS (prazo esticado por decisão judicial); a escolha vale para 2027."},
+    {quando:"20/12/2026", nivel:"medio", texto:"Vencimento do <b>DAS do Simples Nacional</b> (competência nov/2026). A folha de novembro (eSocial/DCTFWeb, INSS e FGTS) costuma fechar por volta do dia 15 — confira o calendário da sua empresa."},
+    {quando:"31/12/2026", nivel:"alto", texto:"Vire o ano com a casa arrumada: cadastros revisados, emissor de notas atualizado e as inconsistências de IBS/CBS apontadas pela Receita corrigidas (corrigir dentro do prazo é condição para ficar protegido pelo PNCT em 2027)."},
+    {quando:"01/01/2027", nivel:"alto", texto:"Começa a <b>cobrança da CBS</b> (padrão de 10,4%) no lugar de PIS e Cofins, e o <b>IBS</b> entra na transição a 0,1%: primeiro ano de cobrança valendo da reforma."}
+  ],
+  num: { val:"10,4%", leg:"é a <b>alíquota-padrão da CBS</b> em 2027, agora oficial com a publicação da <b>Resolução nº 61/2026</b> no Diário Oficial (11/12). A referência é 10,5%, mas um desconto de 0,1 ponto previsto em lei, para compensar o IBS (que roda a 0,1% no começo), derruba a padrão para 10,4%.",
+    fonte:"https://telesintese.com.br/publicada-a-aliquota-de-referencia-da-cbs-em-105/" },
+  gloss: { termo:"Ato Conjunto RFB/CG-IBS",
+    def:"É uma norma assinada em conjunto pela Receita Federal (que cuida da CBS, o tributo federal) e pelo Comitê Gestor do IBS (que cuida do IBS, de estados e municípios). Como os dois tributos andam juntos na mesma nota fiscal, muita regra operacional — prazos, campos, documentos — precisa valer para os dois ao mesmo tempo. Por isso os dois órgãos publicam o mesmo texto, em vez de cada um fazer o seu." },
+  mercado: { data:"11/12", itens:[
+      {rotulo:"Selic (meta)", valor:"13,75% a.a.", obs:"mantida pelo Copom em 09/12"},
+      {rotulo:"Dólar", valor:"R$ 5,7506", obs:"fechamento 11/12 (-0,54%)"},
+      {rotulo:"Ibovespa", valor:"165.174 pts", obs:"-0,24% em 11/12 (-3% na semana)"}
+    ],
+    fonte:"https://www.moneytimes.com.br/tempo-real-ibovespa-11-12-26-lils-davs/" },
+  curiosidade: { titulo:"O IBS e a CBS têm um 'pai' francês",
+    texto:"O modelo de imposto sobre valor agregado (IVA) — a lógica de cobrar só sobre o que cada etapa acrescenta, dando crédito do que foi pago antes — foi criado na França, em 1954, por um funcionário do fisco chamado Maurice Lauré. A ideia se espalhou pelo mundo e hoje é usada por mais de 170 países. O IBS e a CBS são justamente a versão brasileira desse IVA, só que repartida em dois tributos (um para a União, outro para estados e municípios)." },
+  dica: { titulo:"Levante seu saldo credor de PIS/Cofins antes de virar o ano",
+    texto:"Os créditos de PIS e Cofins que a empresa tiver acumulado até 31/12/2026 não evaporam: a lei da reforma permite aproveitá-los depois, inclusive contra a CBS. Por isso, feche o ano com esse saldo bem apurado e documentado — levantamento dos créditos, notas que os embasam e registro contábil em dia. Quem entra em 2027 com os créditos organizados perde menos tempo (e menos dinheiro) na transição." }
+},
+{
   numero: 7,
   data: "2026-12-11",
   dataLabel: "sexta-feira, 11 de dezembro de 2026",
