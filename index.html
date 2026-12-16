@@ -472,6 +472,60 @@ const DATA_CBS = "2027-01-01T00:00:00-03:00"; // virada da cobrança da CBS
 const EDICOES = [
 /*__NOVA_EDICAO_AQUI__*/
 {
+  numero: 10,
+  data: "2026-12-16",
+  dataLabel: "quarta-feira, 16 de dezembro de 2026",
+  destaque: "Dia mais tranquilo no noticiário da reforma — e, a <b>duas semanas e meia da virada</b>, calma é exatamente o que dá tempo de arrumar a casa. O destaque do dia é o <b>pano de fundo econômico</b> em que a CBS vai nascer: o <b>Copom</b> fechou 2026 mantendo a <b>Selic em 13,75%</b> (na reunião de 9/12) e, nesta terça (15/12), a <b>bolsa</b> renovou o menor nível em quase um ano. Ou seja: a <b>CBS entra em vigor em 1º/1/2027</b> num cenário de <b>juro alto</b> e <b>câmbio pressionado</b>. Sem norma nova hoje, o recado é prático: use estes últimos dias para revisar cadastros, emissor de notas e saldos.",
+  tldr: [
+    {e:"🏦", t:"O <b>Copom</b> encerrou 2026 mantendo a <b>Selic em 13,75% ao ano</b> (reunião de 9/12), a segunda manutenção seguida: juro alto deve seguir por mais tempo, e esse é o cenário em que a <b>CBS</b> começa a ser cobrada em 2027."},
+    {e:"📉", t:"Na terça (15/12), o <b>Ibovespa</b> caiu <b>0,66%</b>, aos <b>162.466 pts</b> — menor fechamento em cerca de 11 meses — e o <b>dólar</b> ficou em <b>R$ 5,77</b>. A bolsa já soma dez quedas em onze pregões de dezembro."},
+    {e:"⏳", t:"<b>Faltam 16 dias</b> para 1º/1/2027, quando a <b>CBS</b> (padrão de <b>10,4%</b>) passa a ser cobrada no lugar de PIS e Cofins e o <b>IBS</b> entra na transição a <b>0,1%</b>. Dia calmo é dia de preparar sistema e cadastro."}
+  ],
+  noticias: [
+    {data:"09/12", tag:"aconteceu", titulo:"Copom encerra 2026 mantendo a Selic em 13,75% ao ano",
+     resumo:"Na última reunião do ano, em 9/12, o Comitê de Política Monetária do Banco Central decidiu manter a taxa básica de juros (Selic) em 13,75% ao ano — a segunda manutenção seguida depois do ciclo de corte iniciado em março. O cenário de juro alto por mais tempo reflete a pressão da inflação: o Boletim Focus projeta IPCA acima do teto da meta tanto em 2026 quanto em 2027. Para a reforma, isso importa porque a CBS começa a ser cobrada em 1º/1/2027 justamente nesse ambiente de crédito caro e consumo pressionado.",
+     fonte:"https://forbes.com.br/forbes-money/2026/12/copom-mantem-selic-em-1375-ao-ano-na-ultima-reuniao-de-2026/"},
+    {data:"15/12", tag:"aconteceu", titulo:"Bolsa renova menor nível em quase um ano; dólar fica em R$ 5,77",
+     resumo:"O Ibovespa fechou a terça (15/12) aos 162.466 pontos, queda de 0,66%, no menor patamar em cerca de 11 meses, acumulando dez quedas em onze pregões de dezembro. O dólar comercial ficou praticamente estável, a R$ 5,771. Com a Selic em 13,75% e o mercado atento ao andamento do pacote fiscal no Congresso, esse é o pano de fundo em que a CBS entra em cena em 2027 — um lembrete de que a reforma estreia num momento econômico apertado, e não em céu de brigadeiro.",
+     fonte:"https://www.spacemoney.com.br/investimentos/ibovespa-cai-magalu-sobe-15-12"},
+    {data:"16/12", tag:"vem", titulo:"Reta final: faltam 16 dias para a CBS entrar em vigor",
+     resumo:"A pouco mais de duas semanas da virada, o calendário da reforma vira contagem regressiva. A partir de 1º/1/2027 a CBS passa a ser cobrada no lugar de PIS e Cofins, com alíquota-padrão de 10,4%, enquanto o IBS entra na fase de transição cobrando simbólicos 0,1%. Não é preciso norma nova todo dia para ter o que fazer: os últimos dias de 2026 são para revisar cadastros, atualizar o emissor de notas com os campos de IBS/CBS, organizar o saldo credor de PIS/Cofins e corrigir eventuais pendências apontadas pela Receita.",
+     fonte:"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027"}
+  ],
+  mudancas: [
+    {status:"vem", quando:"A partir de 1º/1/2027", titulo:"O que liga de fato em 1º de janeiro de 2027",
+     fonte:"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027",
+     pontos:[
+       "A CBS (tributo federal) passa a ser cobrada no lugar de PIS e Cofins, com alíquota de referência de 10,5% e padrão de 10,4% no primeiro ano.",
+       "O IBS (tributo de estados e municípios) entra na fase de transição cobrando apenas 0,1% em 2027 — um valor simbólico, feito para testar o sistema sem pesar no bolso.",
+       "As notas fiscais passam a trazer os campos de IBS e CBS; por isso o emissor de notas e os cadastros precisam estar atualizados antes do primeiro dia útil do ano.",
+       "Os créditos de PIS/Cofins acumulados até 31/12/2026 não se perdem: a lei permite aproveitá-los depois, inclusive contra a CBS, desde que bem apurados e documentados."
+     ],
+     aten:"2027 é o primeiro ano de cobrança de verdade, mas ainda dentro de uma transição longa (a plena só se completa em 2033). Vale tratar os próximos dias como preparação: revisar regime tributário, CNAE e endereços, testar a emissão de notas com os novos campos e separar o saldo credor de PIS/Cofins. Erro de interpretação cometido de boa-fé em 2027 tende a ser tratado sem multa, mas pendência não corrigida no prazo pode custar essa proteção."}
+  ],
+  esperto: [
+    {quando:"20/12/2026", nivel:"medio", texto:"Vencimento do <b>DAS do Simples Nacional</b> (competência nov/2026). A folha de novembro (eSocial/DCTFWeb, INSS e FGTS) costuma fechar entre os dias 15 e 20 — confira o calendário da sua empresa."},
+    {quando:"31/12/2026", nivel:"alto", texto:"Vire o ano com a casa arrumada: <b>cadastros revisados</b> (regime, CNAE, endereços), <b>emissor de notas atualizado</b> para IBS/CBS, <b>saldo credor de PIS/Cofins</b> apurado e documentado e eventuais inconsistências apontadas pela Receita corrigidas dentro do prazo."},
+    {quando:"01/01/2027", nivel:"alto", texto:"Começa a <b>cobrança da CBS</b> (padrão de 10,4%) no lugar de PIS e Cofins, e o <b>IBS</b> entra na transição a 0,1%: o primeiro dia da reforma valendo de verdade."},
+    {quando:"Janeiro/2027", nivel:"medio", texto:"Janeiro concentra obrigações de fechamento do ano: DCTFWeb e eSocial do 13º e da folha de dezembro, além do planejamento do <b>ECD/ECF</b> do exercício. Monte já o calendário de 2027 para não ser pego de surpresa logo na estreia do novo modelo."}
+  ],
+  num: { val:"16", leg:"é o número de <b>dias que faltam</b>, a contar de hoje (16/12), para <b>1º/1/2027</b> — quando a <b>CBS</b> começa a ser cobrada no lugar de PIS e Cofins (padrão de 10,4%) e o <b>IBS</b> entra na transição a 0,1%. É a reta final para deixar sistemas, cadastros e saldos prontos antes da virada.",
+    fonte:"https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/reforma-tributaria-senado-aprova-cbs-de-105-para-2027" },
+  gloss: { termo:"Alíquota de referência x alíquota-padrão",
+    def:"São dois números parecidos que costumam confundir. A alíquota de referência é a taxa 'cheia' calculada para o tributo (por exemplo, 10,5% para a CBS em 2027). A alíquota-padrão é a que de fato incide na maioria das operações depois dos ajustes da transição (10,4% no primeiro ano, porque há um desconto de 0,1 ponto para compensar o IBS, que entra cobrando só 0,1%). Em resumo: a de referência é a conta base; a padrão é o que realmente aparece na nota." },
+  mercado: { data:"15/12", itens:[
+      {rotulo:"Selic (meta)", valor:"13,75% a.a.", obs:"mantida pelo Copom em 09/12 (última de 2026)"},
+      {rotulo:"Dólar", valor:"R$ 5,771", obs:"fechamento 15/12 (-0,03%)"},
+      {rotulo:"Ibovespa", valor:"162.466 pts", obs:"-0,66% em 15/12 (menor em ~11 meses)"},
+      {rotulo:"IPCA (12 meses)", valor:"4,82%", obs:"ref. novembro/26"}
+    ],
+    fonte:"https://www.spacemoney.com.br/investimentos/ibovespa-cai-magalu-sobe-15-12" },
+  curiosidade: { titulo:"A palavra 'tributo' nasceu com as tribos de Roma",
+    texto:"O termo vem do latim tributum, que era o valor repartido e pago pelas tribos da Roma antiga para sustentar o Estado — daí também 'distribuir' e 'atribuir'. Ou seja, desde a origem a ideia de tributo carrega a noção de dividir o custo de algo comum entre todos. Dois mil anos depois, é exatamente esse o espírito de um IVA como o IBS e a CBS: cada etapa paga sobre o que acrescenta, e o custo do imposto se distribui de forma mais transparente ao longo da cadeia." },
+  dica: { titulo:"Faça um 'test-drive' da sua nota antes de 1º de janeiro",
+    texto:"Não espere a virada do ano para descobrir se a nota sai com os campos de IBS e CBS. Peça ao seu fornecedor de sistema (ERP ou emissor) para emitir uma nota de teste no ambiente de homologação com os novos campos preenchidos e confira se seus cadastros — regime tributário, CNAE, endereços e dados dos clientes — estão corretos. Quem simula agora tem tempo de corrigir; quem deixar para 2 de janeiro pode ficar sem conseguir faturar no primeiro dia útil." }
+},
+{
   numero: 9,
   data: "2026-12-15",
   dataLabel: "terça-feira, 15 de dezembro de 2026",
