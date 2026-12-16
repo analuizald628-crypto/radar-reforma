@@ -1089,7 +1089,8 @@ const ICON = {
 };
 
 /* ===================== RENDER ===================== */
-const ed = EDICOES[0];
+const _reqEd = parseInt(new URLSearchParams(location.search).get('ed'), 10);
+const ed = (_reqEd && EDICOES.find(e=>e.numero===_reqEd)) || EDICOES[0];
 const brl = n => n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const $ = id => document.getElementById(id);
 
@@ -1298,11 +1299,11 @@ renderDest(); updateMailto();
 (function(){ var f=(location.search+location.hash).toLowerCase(); if(f.indexOf('envio')>-1||f.indexOf('admin')>-1){ var c=$('card-envio'); if(c) c.style.display=''; } })();
 
 /* arquivo */
-const ant=EDICOES.slice(1);
+const ant=EDICOES.filter(a=>a.numero!==ed.numero);
 if(ant.length){ $('arch-empty').style.display='none';
-  ant.forEach(a=>{ const el=document.createElement('a'); el.href="#";
+  ant.forEach(a=>{ const el=document.createElement('a'); el.href="?ed="+a.numero;
     el.innerHTML=`<b>#${String(a.numero).padStart(3,'0')}</b> — ${a.destaque? a.destaque.replace(/<[^>]+>/g,'').slice(0,70)+'…' : 'edição'} <span class="dt">· ${a.dataLabel}</span>`;
-    el.onclick=ev=>ev.preventDefault(); $('arch-list').appendChild(el); });
+    $('arch-list').appendChild(el); });
 }
 
 /* revelar ao rolar */
