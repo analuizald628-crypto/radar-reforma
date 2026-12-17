@@ -472,6 +472,60 @@ const DATA_CBS = "2027-01-01T00:00:00-03:00"; // virada da cobrança da CBS
 const EDICOES = [
 /*__NOVA_EDICAO_AQUI__*/
 {
+  numero: 11,
+  data: "2026-12-17",
+  dataLabel: "quinta-feira, 17 de dezembro de 2026",
+  destaque: "Dia mais calmo no noticiário da reforma — mas com uma <b>boa notícia prática</b> para quem vai estrear o novo modelo. A Receita Federal e o Comitê Gestor do IBS publicaram o <b>Ato Conjunto RFB/CGIBS nº 15</b> (de 14/12, no Diário Oficial de 15/12) criando um <b>regime transitório de prazos de pagamento</b> de CBS e IBS para as apurações de <b>janeiro a outubro de 2027</b>. Na prática: nos primeiros meses da reforma, a empresa paga primeiro um <b>valor estimado</b> e só depois acerta o <b>saldo</b>, com um fôlego a mais no calendário. A <b>duas semanas da virada</b>, é um alívio de caixa bem-vindo para o período de adaptação.",
+  tldr: [
+    {e:"🗓️", t:"A <b>Receita e o CG-IBS</b> publicaram o <b>Ato Conjunto RFB/CGIBS nº 15</b> (14/12): nas apurações de <b>janeiro a outubro de 2027</b>, o pagamento de CBS e IBS vira em duas etapas — um <b>valor estimado</b> antes e o <b>saldo</b> depois, com prazo esticado."},
+    {e:"💧", t:"Na prática é mais <b>fôlego de caixa</b> na largada: quem preferir já pode <b>quitar tudo de uma vez</b> até o último dia útil do mês seguinte e fica dispensado de calcular o valor estimado daquele mês."},
+    {e:"⏳", t:"<b>Faltam 15 dias</b> para 1º/1/2027, quando a <b>CBS</b> (padrão de 10,4%) passa a ser cobrada no lugar de PIS e Cofins e o <b>IBS</b> entra na transição a 0,1%. Dia calmo é dia de ajustar sistema e fluxo de caixa."}
+  ],
+  noticias: [
+    {data:"15/12", tag:"aconteceu", titulo:"Receita e CG-IBS ampliam o prazo para pagar CBS e IBS de janeiro a outubro de 2027",
+     resumo:"Pelo Ato Conjunto RFB/CGIBS nº 15, de 14/12 (publicado em edição extra do Diário Oficial em 15/12), a Receita Federal e o Comitê Gestor do IBS criaram um regime transitório de pagamento para o início da reforma. Nas apurações de janeiro a outubro de 2027, o recolhimento passa a ter duas etapas: primeiro um valor estimado (a diferença positiva entre débitos e créditos do período) e, depois, o saldo definitivo. O objetivo é dar tempo de adaptação e segurança jurídica logo na estreia do novo modelo, sem mudar alíquotas, incidência nem a conta do imposto.",
+     fonte:"https://fenacon.org.br/reforma-tributaria/ampliado-o-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027/"},
+    {data:"16/12", tag:"aconteceu", titulo:"Bolsa sobe após sequência de quedas; dólar recua a R$ 5,77",
+     resumo:"Depois de uma sequência negativa, o Ibovespa fechou a quarta (16/12) em alta de 0,70%, aos 163.610 pontos, com apoio dos bancos, enquanto o dólar à vista recuou 0,21%, a R$ 5,768. A Selic segue em 13,75% ao ano (mantida pelo Copom em 9/12) e o IPCA acumula 4,82% em 12 meses. É o pano de fundo econômico — juro alto, câmbio ainda pressionado — em que a CBS entra em vigor em 1º/1/2027.",
+     fonte:"https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-16-12-2026"},
+    {data:"16/12", tag:"vem", titulo:"Reta final: faltam 15 dias para a CBS entrar em vigor",
+     resumo:"A contagem regressiva segue: a partir de 1º/1/2027 a CBS passa a ser cobrada no lugar de PIS e Cofins, com alíquota-padrão de 10,4%, e o IBS entra na fase de transição cobrando simbólicos 0,1%. Com o novo regime de prazos recém-publicado, a estreia ganha um fôlego a mais no caixa — mas a lição de casa continua: atualizar o emissor de notas com os campos de IBS/CBS, revisar cadastros (regime, CNAE, endereços) e organizar o saldo credor de PIS/Cofins antes da virada.",
+     fonte:"https://antihype.com.br/c/negocios/ato-conjunto-rfb-cgibs-15-2026-o-que-muda/"}
+  ],
+  mudancas: [
+    {status:"vale", quando:"Ato Conjunto RFB/CGIBS nº 15, de 14/12/2026; em vigor desde a publicação (DOU de 15/12)", titulo:"O novo calendário de pagamento da CBS e do IBS em 2027",
+     fonte:"https://fenacon.org.br/reforma-tributaria/ampliado-o-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027/",
+     pontos:[
+       "Vale para as apurações de janeiro a outubro de 2027 e divide o pagamento em duas etapas: um valor estimado (pago antes) e o saldo definitivo (acertado depois).",
+       "O valor estimado é a diferença positiva entre débitos e créditos do período e vence no último dia útil do mês seguinte ao da apuração.",
+       "O saldo que sobrar ganha prazo adicional: para a CBS de janeiro a maio e o IBS de abril e maio, vai até o último dia útil do segundo mês seguinte; para CBS e IBS de junho a outubro, até o dia 15 do segundo mês seguinte.",
+       "Quem preferir simplicidade pode quitar tudo de uma vez até o último dia útil do mês seguinte: nesse caso, fica dispensado de calcular e recolher o valor estimado daquele tributo e mês."
+     ],
+     aten:"O ato trata só de prazo de pagamento — não mexe em alíquota, no que é tributado nem na forma de calcular o imposto. A regra não vale para a CBS e o IBS sobre importação de bens, que seguem seu próprio prazo. Se a data limite cair em dia não útil, o pagamento é antecipado para o dia útil anterior. A Receita e o Comitê Gestor poderão oferecer uma apuração assistida do valor estimado; quando ela estiver disponível, o uso será obrigatório."}
+  ],
+  esperto: [
+    {quando:"20/12/2026", nivel:"medio", texto:"Vencimento do <b>DAS do Simples Nacional</b> (competência nov/2026). A folha de novembro (eSocial/DCTFWeb, INSS e FGTS) costuma fechar entre os dias 15 e 20 — confira o calendário da sua empresa."},
+    {quando:"31/12/2026", nivel:"alto", texto:"Vire o ano com a casa arrumada: <b>cadastros revisados</b> (regime, CNAE, endereços), <b>emissor de notas atualizado</b> para IBS/CBS, <b>saldo credor de PIS/Cofins</b> apurado e documentado e eventuais inconsistências apontadas pela Receita corrigidas dentro do prazo."},
+    {quando:"01/01/2027", nivel:"alto", texto:"Começa a <b>cobrança da CBS</b> (padrão de 10,4%) no lugar de PIS e Cofins, e o <b>IBS</b> entra na transição a 0,1%: primeiro dia da reforma valendo de verdade."},
+    {quando:"A partir de fevereiro/2027", nivel:"medio", texto:"Entra em cena o <b>novo calendário de CBS/IBS</b> (Ato Conjunto nº 15): o <b>valor estimado</b> da competência de janeiro vence no último dia útil de fevereiro e o <b>saldo</b> ganha prazo adicional. Monte já um fluxo de caixa que separe as duas etapas para não ser pego de surpresa."}
+  ],
+  num: { val:"10", leg:"é o número de <b>meses</b> (de janeiro a outubro de 2027) abrangidos pelo <b>novo regime de prazos</b> de pagamento da CBS e do IBS, criado pelo <b>Ato Conjunto RFB/CGIBS nº 15</b>. Nesse período, o imposto é pago em duas etapas — valor estimado antes, saldo depois — para dar fôlego de caixa e tempo de adaptação logo na largada da reforma.",
+    fonte:"https://antihype.com.br/c/negocios/ato-conjunto-rfb-cgibs-15-2026-o-que-muda/" },
+  gloss: { termo:"Valor estimado x saldo",
+    def:"São as duas partes do pagamento no novo regime de 2027. O valor estimado é uma espécie de 'adiantamento' do imposto do mês — a diferença entre o que a empresa deve (débitos) e o que tem a compensar (créditos) —, recolhido logo no mês seguinte. O saldo é o acerto final: se, fechada a conta, ainda sobrar imposto a pagar, ele é quitado mais para a frente, dentro do prazo estendido. É parecido com pagar parte de uma conta agora e o restante no vencimento combinado." },
+  mercado: { data:"16/12", itens:[
+      {rotulo:"Selic (meta)", valor:"13,75% a.a.", obs:"mantida pelo Copom em 09/12 (última de 2026)"},
+      {rotulo:"Dólar", valor:"R$ 5,768", obs:"fechamento 16/12 (-0,21%)"},
+      {rotulo:"Ibovespa", valor:"163.610 pts", obs:"+0,70% em 16/12 (rompe sequência de quedas)"},
+      {rotulo:"IPCA (12 meses)", valor:"4,82%", obs:"ref. novembro/26"}
+    ],
+    fonte:"https://www.spacemoney.com.br/investimentos/acoes/ibovespa-hoje-fechamento-16-12-2026" },
+  curiosidade: { titulo:"A palavra 'Fisco' vem de uma cesta de dinheiro",
+    texto:"O termo que hoje usamos para falar do Estado que arrecada vem do latim fiscus, que significava cesto ou bolsa de vime. Na Roma antiga, era nessa cesta que se guardava o dinheiro público, e com o tempo a palavra passou a designar o próprio tesouro do imperador. Daí vieram 'fisco', 'fiscal' e 'fiscalizar'. Curioso pensar que, por trás de toda a complexidade de IBS, CBS e notas eletrônicas, a ideia original era simplesmente uma cesta onde se juntava o dinheiro de todos." },
+  dica: { titulo:"Separe 'valor estimado' de 'saldo' no seu fluxo de caixa de 2027",
+    texto:"Com o novo calendário, nos primeiros meses de 2027 a CBS e o IBS serão pagos em duas datas diferentes: primeiro o valor estimado, depois o saldo. Para não se perder, monte desde já uma planilha de fluxo de caixa que registre as duas etapas de cada competência, com os respectivos vencimentos. Assim você programa o caixa com antecedência, aproveita o fôlego que o prazo estendido oferece e evita pagar juros por atraso logo na estreia do novo modelo." }
+},
+{
   numero: 10,
   data: "2026-12-16",
   dataLabel: "quarta-feira, 16 de dezembro de 2026",
