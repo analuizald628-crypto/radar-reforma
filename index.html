@@ -228,7 +228,7 @@
         </div>
         <div class="cd-sep"></div>
         <div class="cd-side">
-          <div class="cd-lbl" id="cd-lbl">para a <b>CBS</b> começar a ser cobrada<span>1º de janeiro de 2027</span></div>
+          <div class="cd-lbl" id="cd-lbl">para a <b>CBS</b> começar a ser cobrada<span>1º de março de 2027 (adiada de 1º/01 pelo STF)</span></div>
           <div class="cd-bar"><div class="cd-fill" id="cd-fill"></div></div>
         </div>
       </div>
@@ -351,7 +351,7 @@
         <div class="box ibs"><div class="t" id="l-ibs">IBS · 0,1%</div><div class="v" id="o-ibs">R$ 1,00</div></div>
         <div class="box tot"><div class="t" id="l-tot">Destaque total</div><div class="v" id="o-tot">R$ 10,00</div></div>
       </div>
-      <div class="note" id="sim-note">💡 Em 2026 é só <b>destaque</b> na nota (sem recolher). A cobrança de verdade da CBS começa em <b>1º/01/2027</b>.</div>
+      <div class="note" id="sim-note">💡 Em 2026 é só <b>destaque</b> na nota (sem recolher). A cobrança de verdade da CBS começa em <b>1º/03/2027</b> (adiada de 1º/01 por decisão do STF).</div>
     </div>
   </div>
 </section>
@@ -468,7 +468,7 @@
    (fonte = URL da página de origem; vira link direto e entra na seção Fontes)
 =========================================================== */
 const SHARE_URL = ""; // vazio = usa o próprio endereço onde o site estiver hospedado
-const DATA_CBS = "2027-01-01T00:00:00-03:00"; // virada da cobrança da CBS
+const DATA_CBS = "2027-03-01T00:00:00-03:00"; // virada da cobrança da CBS/IBS (adiada de 1º/01 para 1º/03/2027 por homologação do STF em 21/12/2026)
 const EDICOES = [
 /*__NOVA_EDICAO_AQUI__*/
 {
@@ -1452,7 +1452,7 @@ if(ed.mercado && ed.mercado.itens && ed.mercado.itens.length){
 /* simulador (2026 teste / 2027 estimado) */
 const MODES={
   '2026':{cbs:0.009, ibs:0.001, lc:'CBS · 0,9%', li:'IBS · 0,1%', lt:'Destaque total',
-    note:'💡 Em 2026 é só <b>destaque</b> na nota (sem recolher). A cobrança de verdade da CBS começa em <b>1º/01/2027</b>.'},
+    note:'💡 Em 2026 é só <b>destaque</b> na nota (sem recolher). A cobrança de verdade da CBS começa em <b>1º/03/2027</b> (adiada de 1º/01 por decisão do STF).'},
   '2027':{cbs:0.104, ibs:0.001, lc:'CBS · 10,40%', li:'IBS · 0,10%', lt:'Total na nota',
     note:'💡 Para 2027 a CBS passa a ser <b>cobrada</b> (padrão de <b>10,40%</b>, no lugar de PIS/Cofins) e o IBS segue em <b>teste</b> (0,10%). A alíquota de referência (10,5%) foi fixada pela Resolução nº 61/2026 do Senado; a padrão é 0,1 ponto menor, desconto que compensa o IBS.'}
 };
